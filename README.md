@@ -10,7 +10,7 @@
 
 I am a 3rd-year **Software Engineering** student at **FPT University**
 
-[🆙 Upwork](https://www.upwork.com/freelancers/~0143d78777bef8188f) • [📖 Portfolio](https://anhkhoi-cloudswe.github.io/ANHKHOI-WORKSHOP-FCJ/) • [💼 LinkedIn](https://linkedin.com/in/anh-khôi) • [📧 Contact](mailto:ahkhoinguyen169@gmail.com)
+[🆙 Upwork](https://www.upwork.com/freelancers/~0143d78777bef8188f) • [📖 Portfolio](https://anhkhoi-cloudswe.github.io/ANHKHOI-WORKSHOP-FCJ/) • [💼 LinkedIn](https://www.linkedin.com/in/anh-kh%C3%B4i/) • [📧 Contact](mailto:ahkhoinguyen169@gmail.com)
 
 <p style="margin-top: 15px;">
   <img src="https://img.shields.io/badge/Built%20with-❤️-red?style=flat-square" alt="Built with love"/>
