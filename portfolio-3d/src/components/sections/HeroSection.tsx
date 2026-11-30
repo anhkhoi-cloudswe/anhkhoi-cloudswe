@@ -97,17 +97,6 @@ export default function HeroSection({ lang }: { lang: Lang }) {
             &ldquo;{PROFILE.quote[lang]}&rdquo;
           </p>
 
-          {/* Signature Cloud / Backend Terminal Pill */}
-          <div className="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-blue-200 bg-slate-900 px-3.5 py-2 font-mono text-xs text-slate-100 shadow-sm">
-            <span className="text-yellow-400">❯</span>
-            <span>
-              <span className="text-sky-400">cloud</span>.deploy(
-              <span className="text-amber-300">&quot;go-gin&quot;</span>,{" "}
-              <span className="text-pink-300">&quot;aws-ecs&quot;</span>,{" "}
-              <span className="text-cyan-300">&quot;threejs&quot;</span>)
-            </span>
-          </div>
-
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
@@ -136,14 +125,22 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           <div className="group relative">
             <div className="absolute -inset-2 rounded-3xl bg-yellow-400 opacity-70 blur-md transition duration-500 group-hover:opacity-100" />
             <div className="relative overflow-hidden rounded-3xl border-2 border-blue-700 bg-white p-3 shadow-2xl">
-              <div className="relative h-72 w-72 overflow-hidden rounded-2xl bg-blue-50 sm:h-80 sm:w-80">
+              <div
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+                className="relative h-72 w-72 select-none overflow-hidden rounded-2xl bg-blue-50 sm:h-80 sm:w-80"
+              >
                 <Image
                   src={PROFILE.avatar}
                   alt={PROFILE.name}
                   fill
+                  sizes="(max-width: 640px) 288px, 320px"
                   priority
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  draggable={false}
+                  className="pointer-events-none select-none object-cover transition duration-500 group-hover:scale-105"
                 />
+                {/* Protective transparent overlay to block drag/save */}
+                <div className="absolute inset-0 z-10" />
               </div>
               <div className="mt-3 flex items-center justify-between px-1 text-xs">
                 <span className="font-mono font-bold text-blue-700">

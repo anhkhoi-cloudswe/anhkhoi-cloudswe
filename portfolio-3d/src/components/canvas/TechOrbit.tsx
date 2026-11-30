@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Html, OrbitControls } from "@react-three/drei";
+import { Float, OrbitControls, Text } from "@react-three/drei";
 import type * as THREE from "three";
 import { PROFILE } from "@/data/profile";
 
@@ -34,22 +34,17 @@ function TechNode({
             metalness={0.75}
           />
         </mesh>
-        <Html
-          distanceFactor={8}
-          position={[0, -0.52, 0]}
-          center
-          className="pointer-events-none select-none"
+        <Text
+          position={[0, -0.55, 0]}
+          fontSize={0.22}
+          color={hovered ? "#1d4ed8" : "#0f172a"}
+          anchorX="center"
+          anchorY="middle"
+          outlineWidth={0.015}
+          outlineColor="#ffffff"
         >
-          <span
-            className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold shadow-sm backdrop-blur-md transition-all ${
-              hovered
-                ? "border-blue-600 bg-blue-600 text-white shadow-blue-500/30"
-                : "border-blue-200 bg-white/90 text-slate-800"
-            }`}
-          >
-            {name}
-          </span>
-        </Html>
+          {name}
+        </Text>
       </group>
     </Float>
   );
