@@ -5,82 +5,80 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import {
   ContactShadows,
   Float,
-  MeshDistortMaterial,
   OrbitControls,
   RoundedBox,
 } from "@react-three/drei";
 import type * as THREE from "three";
 
-function StudioObjects() {
-  const torusRef = useRef<THREE.Mesh>(null);
-  const boxRef = useRef<THREE.Mesh>(null);
+function CloudCluster() {
+  const clusterRef = useRef<THREE.Group>(null);
+  const ring1Ref = useRef<THREE.Mesh>(null);
+  const ring2Ref = useRef<THREE.Mesh>(null);
 
-  useFrame((state, delta) => {
-    const t = state.clock.getElapsedTime();
-    if (torusRef.current) {
-      torusRef.current.rotation.x += delta * 0.35;
-      torusRef.current.rotation.y += delta * 0.25;
+  useFrame((_, delta) => {
+    if (clusterRef.current) {
+      clusterRef.current.rotation.y += delta * 0.18;
     }
-    if (boxRef.current) {
-      boxRef.current.rotation.y = Math.sin(t * 0.5) * 0.4;
-      boxRef.current.rotation.z = Math.cos(t * 0.4) * 0.2;
+    if (ring1Ref.current) {
+      ring1Ref.current.rotation.z += delta * 0.35;
+    }
+    if (ring2Ref.current) {
+      ring2Ref.current.rotation.z -= delta * 0.25;
     }
   });
 
   return (
-    <group>
-      {/* Center Electric Cobalt 3D Cloud Core */}
-      <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
-        <mesh position={[0, 0.2, 0]}>
-          <icosahedronGeometry args={[1.15, 3]} />
-          <MeshDistortMaterial
+    <Float speed={1.8} rotationIntensity={0.3} floatIntensity={0.8}>
+      <group ref={clusterRef} position={[0, 0.1, 0]}>
+        {/* Central Cobalt Cloud Core */}
+        <RoundedBox args={[1.5, 1.5, 1.5]} radius={0.28} smoothness={4}>
+          <meshStandardMaterial
             color="#1d4ed8"
             roughness={0.2}
-            metalness={0.15}
-            distort={0.28}
-            speed={2}
+            metalness={0.25}
+          />
+        </RoundedBox>
+
+        {/* Orbiting AWS-Amber Data Ring */}
+        <mesh ref={ring1Ref} rotation={[Math.PI / 3, 0.3, 0]}>
+          <torusGeometry args={[2.0, 0.045, 20, 96]} />
+          <meshStandardMaterial
+            color="#facc15"
+            roughness={0.25}
+            metalness={0.2}
           />
         </mesh>
-      </Float>
 
-      {/* Sunshine Yellow Tactile Sphere */}
-      <Float speed={2.5} rotationIntensity={0.4} floatIntensity={1.3}>
-        <mesh position={[2.1, -0.7, 0.6]}>
-          <sphereGeometry args={[0.52, 32, 32]} />
-          <meshStandardMaterial color="#facc15" roughness={0.3} metalness={0.1} />
+        {/* Orbiting Cyan Microservices Ring */}
+        <mesh ref={ring2Ref} rotation={[-Math.PI / 3, -0.3, 0]}>
+          <torusGeometry args={[2.35, 0.035, 20, 96]} />
+          <meshStandardMaterial
+            color="#38bdf8"
+            roughness={0.25}
+            metalness={0.2}
+          />
         </mesh>
-      </Float>
 
-      {/* Coral Pink Rounded Block */}
-      <Float speed={1.8} rotationIntensity={0.6} floatIntensity={1.1}>
-        <RoundedBox
-          ref={boxRef}
-          args={[0.85, 0.85, 0.85]}
-          radius={0.18}
-          smoothness={4}
-          position={[-2.1, 0.8, 0.3]}
-        >
-          <meshStandardMaterial color="#f472b6" roughness={0.25} metalness={0.1} />
-        </RoundedBox>
-      </Float>
-
-      {/* Mint / Cyan Torus */}
-      <Float speed={2.2} rotationIntensity={0.7} floatIntensity={0.9}>
-        <mesh ref={torusRef} position={[-1.7, -1.1, 0.8]}>
-          <torusGeometry args={[0.45, 0.16, 24, 48]} />
-          <meshStandardMaterial color="#38bdf8" roughness={0.2} metalness={0.15} />
+        {/* Satellite Nodes */}
+        <mesh position={[2.0, 0.4, 0]}>
+          <sphereGeometry args={[0.22, 24, 24]} />
+          <meshStandardMaterial color="#facc15" roughness={0.2} />
         </mesh>
-      </Float>
+        <mesh position={[-2.0, -0.4, 0.5]}>
+          <sphereGeometry args={[0.18, 24, 24]} />
+          <meshStandardMaterial color="#38bdf8" roughness={0.2} />
+        </mesh>
+      </group>
 
       <ContactShadows
-        position={[0, -2.1, 0]}
-        opacity={0.25}
-        scale={10}
+        position={[0, -2.2, 0]}
+        opacity={0.22}
+        scale={9}
         blur={2.4}
         far={4}
         color="#1e3a8a"
       />
-    </group>
+    </Float>
   );
 }
 
@@ -92,18 +90,13 @@ export default function HeroScene() {
         camera={{ position: [0, 0.2, 6.2], fov: 45 }}
         gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={1.1} />
-        <directionalLight position={[5, 8, 5]} intensity={1.6} color="#ffffff" />
+        <ambientLight intensity={1.15} />
+        <directionalLight position={[5, 8, 5]} intensity={1.5} color="#ffffff" />
         <directionalLight position={[-5, 3, -3]} intensity={0.7} color="#bfdbfe" />
 
-        <StudioObjects />
+        <CloudCluster />
 
-        <OrbitControls
-          enableZoom={false}
-          enablePan={false}
-          autoRotate
-          autoRotateSpeed={0.5}
-        />
+        <OrbitControls enableZoom={false} enablePan={false} />
       </Canvas>
     </div>
   );

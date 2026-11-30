@@ -19,18 +19,33 @@ const HeroScene = dynamic(() => import("@/components/canvas/HeroScene"), {
 function TickerRibbon({
   bgClass,
   textClass,
+  direction = "left",
 }: {
   bgClass: string;
   textClass: string;
+  direction?: "left" | "right";
 }) {
-  const items = Array.from({ length: 12 }, () => "ANHKHOI+ ✦ CLOUD • 3D • SWE");
+  const items = Array.from(
+    { length: 8 },
+    () => "ANH KHOI ✦ SOFTWARE ENGINEER ✦ AWS CLOUD"
+  );
+  const animClass =
+    direction === "left" ? "animate-marquee-left" : "animate-marquee-right";
+
   return (
     <div className={`w-full overflow-hidden py-2 ${bgClass}`}>
-      <div className={`animate-marquee gap-8 text-xs font-extrabold tracking-widest uppercase ${textClass}`}>
-        {items.map((text, idx) => (
-          <span key={idx} className="whitespace-nowrap">
-            {text}
-          </span>
+      <div className={animClass}>
+        {[0, 1].map((dup) => (
+          <div
+            key={dup}
+            className={`flex shrink-0 items-center gap-8 pr-8 text-xs font-extrabold tracking-widest uppercase ${textClass}`}
+          >
+            {items.map((text, idx) => (
+              <span key={`${dup}-${idx}`} className="whitespace-nowrap">
+                {text}
+              </span>
+            ))}
+          </div>
         ))}
       </div>
     </div>
@@ -134,7 +149,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
                   src={PROFILE.avatar}
                   alt={PROFILE.name}
                   fill
-                  sizes="(max-width: 640px) 288px, 320px"
+                  unoptimized
                   priority
                   draggable={false}
                   className="pointer-events-none select-none object-cover transition duration-500 group-hover:scale-105"
@@ -155,8 +170,12 @@ export default function HeroSection({ lang }: { lang: Lang }) {
         </motion.div>
       </div>
 
-      {/* Bottom Sunshine Yellow Ticker */}
-      <TickerRibbon bgClass="bg-yellow-400" textClass="text-slate-900" />
+      {/* Bottom Sunshine Yellow Ticker (scrolls Left -> Right) */}
+      <TickerRibbon
+        bgClass="bg-yellow-400"
+        textClass="text-slate-900"
+        direction="right"
+      />
     </section>
   );
 }
