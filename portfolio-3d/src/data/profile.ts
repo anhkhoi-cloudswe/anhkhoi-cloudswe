@@ -14,10 +14,11 @@ export interface ProjectItem {
 }
 
 export const PROFILE = {
-  name: "Anh Khoi",
+  name: "Nguyen Hoang Anh Khoi",
   handle: "anhkhoi-cloudswe",
   avatar: "/images/aws-avatar.png",
   email: "ahkhoinguyen169@gmail.com",
+  location: "Ho Chi Minh City, Vietnam",
   university: "FPT University",
   quote: {
     en: "Fall down seven times, stand up eight. Continuous learning is my only path forward.",
@@ -70,6 +71,46 @@ export const PROFILE = {
     { name: "PostgreSQL", color: "#4169E1" },
     { name: "Unity / C#", color: "#A855F7" },
     { name: "Prisma", color: "#2D3748" },
+  ],
+  experience: [
+    {
+      company: "Amazon Web Services (AWS)",
+      role: {
+        en: "Cloud Engineer Intern",
+        vi: "Thực tập sinh Kỹ sư Đám mây (Cloud Engineer)",
+      },
+      period: "Jan 2026 – Apr 2026",
+      highlights: {
+        en: [
+          "Deployed and monitored serverless cloud infrastructures across production environments.",
+          "Scaled resources dynamically using AWS Lambda, S3, CloudWatch, and custom routing via Route 53.",
+          "Collaborated with security and core infrastructure teams.",
+        ],
+        vi: [
+          "Triển khai và giám sát hạ tầng đám mây serverless trên môi trường production.",
+          "Tối ưu mở rộng tài nguyên với AWS Lambda, S3, CloudWatch và định tuyến Route 53.",
+          "Phối hợp chặt chẽ với các nhóm bảo mật và hạ tầng lõi.",
+        ],
+      },
+    },
+    {
+      company: "FPT University",
+      role: {
+        en: "B.Sc. in Software Engineering (Merit-Based Scholarship)",
+        vi: "Cử nhân Kỹ thuật Phần mềm (Học bổng Khuyến khích)",
+      },
+      period: "Sep 2023 – Apr 2027",
+      highlights: {
+        en: [
+          "Focus on Data Structures & Algorithms, Operating Systems, Database Systems, and OOP.",
+          "Certifications: Cambridge English (PET, KET), MOS Word & Excel.",
+        ],
+        vi: [
+          "Trọng tâm Cấu trúc dữ liệu & Giải thuật, Hệ điều hành, Hệ quản trị CSDL và OOP.",
+          "Chứng chỉ: Cambridge English (PET, KET), MOS Word & Excel.",
+        ],
+      },
+    },
   ],
 };
 
