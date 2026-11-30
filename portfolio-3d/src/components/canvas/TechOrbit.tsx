@@ -41,10 +41,10 @@ function TechNode({
           className="pointer-events-none select-none"
         >
           <span
-            className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold backdrop-blur-md transition-all ${
+            className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold shadow-sm backdrop-blur-md transition-all ${
               hovered
-                ? "border-sky-400 bg-slate-900/95 text-white shadow-lg shadow-sky-500/30"
-                : "border-white/15 bg-slate-950/75 text-slate-200"
+                ? "border-blue-600 bg-blue-600 text-white shadow-blue-500/30"
+                : "border-blue-200 bg-white/90 text-slate-800"
             }`}
           >
             {name}

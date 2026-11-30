@@ -12,36 +12,36 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
 
   return (
     <header className="fixed top-4 left-1/2 z-50 w-[92%] max-w-5xl -translate-x-1/2">
-      <nav className="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/70 px-5 py-3 shadow-2xl shadow-sky-500/10 backdrop-blur-xl">
+      <nav className="flex items-center justify-between rounded-2xl border border-blue-200/80 bg-white/85 px-5 py-3 shadow-lg shadow-blue-900/5 backdrop-blur-xl">
         <a
           href="#hero"
-          className="flex items-center gap-2 text-sm font-bold tracking-wider text-white"
+          className="flex items-center gap-2 text-sm font-extrabold tracking-wider text-blue-700"
         >
-          <span className="h-2.5 w-2.5 rounded-full bg-sky-400 shadow-[0_0_12px_#38bdf8]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
           <span>{PROFILE.handle}</span>
         </a>
 
-        <div className="hidden items-center gap-7 text-sm font-medium text-slate-300 sm:flex">
-          <a href="#about" className="transition hover:text-sky-400">
+        <div className="hidden items-center gap-7 text-sm font-semibold text-slate-700 sm:flex">
+          <a href="#about" className="transition hover:text-blue-600">
             {t.about}
           </a>
-          <a href="#projects" className="transition hover:text-sky-400">
+          <a href="#projects" className="transition hover:text-blue-600">
             {t.projects}
           </a>
-          <a href="#contact" className="transition hover:text-sky-400">
+          <a href="#contact" className="transition hover:text-blue-600">
             {t.contact}
           </a>
         </div>
 
         {/* EN / VI Language Switcher */}
-        <div className="flex items-center rounded-xl border border-white/10 bg-slate-900/90 p-1">
+        <div className="flex items-center rounded-xl border border-blue-200 bg-blue-50/70 p-1">
           <button
             type="button"
             onClick={() => setLang("en")}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
               lang === "en"
-                ? "bg-sky-500 text-white shadow-md shadow-sky-500/30"
-                : "text-slate-400 hover:text-white"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "text-slate-600 hover:text-blue-700"
             }`}
           >
             EN
@@ -49,10 +49,10 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
           <button
             type="button"
             onClick={() => setLang("vi")}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
               lang === "vi"
-                ? "bg-sky-500 text-white shadow-md shadow-sky-500/30"
-                : "text-slate-400 hover:text-white"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "text-slate-600 hover:text-blue-700"
             }`}
           >
             VI

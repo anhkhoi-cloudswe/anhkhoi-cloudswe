@@ -17,16 +17,18 @@ export default function ContactSection({ lang }: { lang: Lang }) {
   return (
     <footer
       id="contact"
-      className="border-t border-white/10 bg-slate-950 py-20 text-white"
+      className="border-t-4 border-blue-700 bg-white py-20 text-slate-900"
     >
       <div className="mx-auto max-w-4xl px-6 text-center">
-        <h2 className="text-3xl font-extrabold sm:text-4xl">{t.title}</h2>
-        <p className="mt-3 text-sm text-slate-400 sm:text-base">{t.subtitle}</p>
+        <h2 className="text-3xl font-black tracking-tight text-blue-700 sm:text-4xl">
+          {t.title}
+        </h2>
+        <p className="mt-3 text-sm text-slate-600 sm:text-base">{t.subtitle}</p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:bg-sky-400"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-600"
           >
             <Mail className="h-4 w-4" />
             <span>{PROFILE.email}</span>
@@ -35,12 +37,12 @@ export default function ContactSection({ lang }: { lang: Lang }) {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400/50"
+            className="inline-flex items-center gap-2 rounded-xl border-2 border-blue-700 bg-white px-5 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50"
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-emerald-400" />
-                <span className="text-emerald-400">{t.copied}</span>
+                <Check className="h-4 w-4 text-emerald-600" />
+                <span className="text-emerald-600">{t.copied}</span>
               </>
             ) : (
               <>
@@ -58,7 +60,7 @@ export default function ContactSection({ lang }: { lang: Lang }) {
               href={s.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-900/70 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/40 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/60 px-4 py-2 text-xs font-bold text-blue-800 transition hover:border-blue-600 hover:bg-blue-100"
             >
               <span>{s.name}</span>
               <ExternalLink className="h-3 w-3" />
@@ -66,9 +68,8 @@ export default function ContactSection({ lang }: { lang: Lang }) {
           ))}
         </div>
 
-        <p className="mt-12 text-xs text-slate-500">
-          © 2026 {PROFILE.name} ({PROFILE.handle}). Built
-          with Next.js & Three.js.
+        <p className="mt-12 text-xs font-medium text-slate-500">
+          © 2026 {PROFILE.name} ({PROFILE.handle}). Built with Next.js & Three.js.
         </p>
       </div>
     </footer>

@@ -13,16 +13,17 @@ export default function ExperienceSection({ lang }: { lang: Lang }) {
       : "Kinh nghiệm Cloud & Nền tảng Học thuật";
 
   return (
-    <section className="relative bg-slate-950 py-20 text-white">
+    <section className="relative border-y border-blue-100 bg-white py-20 text-slate-900">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-10">
-          <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-sky-400 uppercase">
+          <p className="flex items-center gap-2 text-xs font-extrabold tracking-widest text-blue-700 uppercase">
             <Briefcase className="h-4 w-4" />
             <span>{subtitle}</span>
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-blue-700 sm:text-4xl">
             {title}
           </h2>
+          <div className="mt-3 h-0.5 w-24 bg-blue-700" />
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -38,21 +39,23 @@ export default function ExperienceSection({ lang }: { lang: Lang }) {
                 damping: 24,
                 delay: idx * 0.1,
               }}
-              className="rounded-3xl border border-white/[0.08] bg-slate-900/60 p-6 backdrop-blur-2xl"
+              className="rounded-3xl border-2 border-blue-100 bg-slate-50/70 p-6 shadow-sm transition hover:border-blue-600/40"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-lg font-bold text-white">{exp.company}</h3>
-                <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-0.5 text-xs font-semibold text-sky-300">
+                <h3 className="text-lg font-extrabold text-slate-900">
+                  {exp.company}
+                </h3>
+                <span className="rounded-full bg-blue-100 px-3 py-0.5 text-xs font-bold text-blue-700">
                   {exp.period}
                 </span>
               </div>
-              <p className="mt-1 text-sm font-semibold text-sky-400">
+              <p className="mt-1 text-sm font-bold text-blue-600">
                 {exp.role[lang]}
               </p>
-              <ul className="mt-4 space-y-2 text-sm text-slate-300">
+              <ul className="mt-4 space-y-2 text-sm text-slate-600">
                 {exp.highlights[lang].map((item, i) => (
                   <li key={i} className="flex gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                    <span className="text-blue-600">✦</span>
                     <span>{item}</span>
                   </li>
                 ))}

@@ -8,8 +8,8 @@ import { Lang, PROFILE, UI_COPY } from "@/data/profile";
 const TechOrbit = dynamic(() => import("@/components/canvas/TechOrbit"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[380px] w-full items-center justify-center rounded-3xl border border-white/10 bg-slate-900/40">
-      <div className="h-24 w-24 animate-spin rounded-full border-2 border-sky-500/30 border-t-sky-400" />
+    <div className="flex h-[380px] w-full items-center justify-center rounded-3xl border border-blue-200 bg-blue-50/50">
+      <div className="h-24 w-24 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600" />
     </div>
   ),
 });
@@ -20,7 +20,7 @@ export default function AboutSection({ lang }: { lang: Lang }) {
   return (
     <section
       id="about"
-      className="relative bg-slate-950 py-24 text-white"
+      className="bg-grid-paper relative py-24 text-slate-900"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12">
         <motion.div
@@ -30,13 +30,14 @@ export default function AboutSection({ lang }: { lang: Lang }) {
           transition={{ duration: 0.6 }}
           className="lg:col-span-6"
         >
-          <p className="text-xs font-bold tracking-widest text-sky-400 uppercase">
-            {t.subtitle}
+          <p className="text-xs font-extrabold tracking-widest text-blue-700 uppercase">
+            ✦ {t.subtitle}
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-blue-700 sm:text-4xl">
             {t.title}
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-slate-300">
+          <div className="mt-3 h-0.5 w-24 bg-blue-700" />
+          <p className="mt-5 text-base leading-relaxed text-slate-600">
             {PROFILE.about[lang]}
           </p>
 
@@ -44,7 +45,7 @@ export default function AboutSection({ lang }: { lang: Lang }) {
             {PROFILE.techStack.map((tech) => (
               <span
                 key={tech.name}
-                className="rounded-xl border border-white/10 bg-slate-900/80 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/50 hover:text-sky-300"
+                className="rounded-xl border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-sm transition hover:border-blue-600 hover:text-blue-700"
               >
                 {tech.name}
               </span>
@@ -59,9 +60,9 @@ export default function AboutSection({ lang }: { lang: Lang }) {
           transition={{ duration: 0.6 }}
           className="lg:col-span-6"
         >
-          <div className="rounded-3xl border border-white/10 bg-slate-900/40 p-4 backdrop-blur-md">
-            <div className="mb-2 flex items-center gap-2 px-2 text-xs font-semibold text-slate-400">
-              <Cpu className="h-4 w-4 text-sky-400" />
+          <div className="rounded-3xl border-2 border-blue-200 bg-white/90 p-4 shadow-xl shadow-blue-900/5 backdrop-blur-md">
+            <div className="mb-2 flex items-center gap-2 px-2 text-xs font-bold text-blue-700">
+              <Cpu className="h-4 w-4" />
               <span>{t.stackTitle}</span>
             </div>
             <TechOrbit />

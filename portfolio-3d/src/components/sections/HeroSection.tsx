@@ -11,10 +11,31 @@ const HeroScene = dynamic(() => import("@/components/canvas/HeroScene"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full items-center justify-center">
-      <div className="h-32 w-32 animate-pulse rounded-full bg-sky-500/20 blur-2xl" />
+      <div className="h-32 w-32 animate-pulse rounded-full bg-blue-400/20 blur-2xl" />
     </div>
   ),
 });
+
+function TickerRibbon({
+  bgClass,
+  textClass,
+}: {
+  bgClass: string;
+  textClass: string;
+}) {
+  const items = Array.from({ length: 12 }, () => "ANHKHOI+ ✦ CLOUD • 3D • SWE");
+  return (
+    <div className={`w-full overflow-hidden py-2 ${bgClass}`}>
+      <div className={`animate-marquee gap-8 text-xs font-extrabold tracking-widest uppercase ${textClass}`}>
+        {items.map((text, idx) => (
+          <span key={idx} className="whitespace-nowrap">
+            {text}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function HeroSection({ lang }: { lang: Lang }) {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -31,37 +52,35 @@ export default function HeroSection({ lang }: { lang: Lang }) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden bg-slate-950 pt-24 pb-16"
+      className="bg-grid-paper relative flex min-h-screen flex-col justify-between overflow-hidden pt-20"
     >
+      {/* Top Cobalt Blue Ticker */}
+      <TickerRibbon bgClass="bg-blue-700" textClass="text-white" />
+
       {/* 3D Background Canvas */}
-      <div className="absolute inset-0 z-0 opacity-90">
+      <div className="pointer-events-auto absolute inset-0 z-0 opacity-95">
         <HeroScene />
       </div>
 
-      {/* Subtle radial gradient overlay for text readability */}
-      <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-slate-950/40 via-transparent to-slate-950" />
-
-      <div className="relative z-20 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12">
+      <div className="relative z-20 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-12 lg:grid-cols-12">
         {/* Left: Intro & CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="lg:col-span-7"
+          className="rounded-3xl border border-blue-200/80 bg-white/80 p-8 shadow-xl shadow-blue-900/5 backdrop-blur-xl lg:col-span-7"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-1.5 text-xs font-semibold text-sky-300 backdrop-blur-md">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-blue-700">
             <Sparkles className="h-3.5 w-3.5" />
             <span>{PROFILE.university} • AWS Intern Alumnus</span>
           </div>
 
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+          <h1 className="text-4xl font-black tracking-tight text-slate-900 sm:text-6xl">
             {t.greeting}{" "}
-            <span className="bg-gradient-to-r from-sky-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
-              {PROFILE.name}
-            </span>
+            <span className="text-blue-700">{PROFILE.name}</span>
           </h1>
 
-          <div className="mt-4 h-9 text-xl font-semibold text-sky-300 sm:text-2xl">
+          <div className="mt-4 h-9 text-xl font-bold text-blue-600 sm:text-2xl">
             <motion.span
               key={`${lang}-${roleIndex}`}
               initial={{ opacity: 0, y: 8 }}
@@ -74,17 +93,17 @@ export default function HeroSection({ lang }: { lang: Lang }) {
             </motion.span>
           </div>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
             &ldquo;{PROFILE.quote[lang]}&rdquo;
           </p>
 
           {/* Signature Cloud / Backend Terminal Pill */}
-          <div className="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-slate-900/75 px-3.5 py-2 font-mono text-xs text-slate-300 backdrop-blur-xl">
-            <span className="text-emerald-400">❯</span>
+          <div className="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-blue-200 bg-slate-900 px-3.5 py-2 font-mono text-xs text-slate-100 shadow-sm">
+            <span className="text-yellow-400">❯</span>
             <span>
               <span className="text-sky-400">cloud</span>.deploy(
               <span className="text-amber-300">&quot;go-gin&quot;</span>,{" "}
-              <span className="text-purple-300">&quot;aws-ecs&quot;</span>,{" "}
+              <span className="text-pink-300">&quot;aws-ecs&quot;</span>,{" "}
               <span className="text-cyan-300">&quot;threejs&quot;</span>)
             </span>
           </div>
@@ -92,14 +111,14 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition active:scale-[0.98] hover:-translate-y-0.5 hover:bg-sky-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-700/25 transition active:scale-[0.98] hover:-translate-y-0.5 hover:bg-blue-600"
             >
               <span>{t.ctaProjects}</span>
               <ArrowDownRight className="h-4 w-4" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.05] px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl transition active:scale-[0.98] hover:-translate-y-0.5 hover:border-sky-400/50 hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-blue-700 bg-white px-6 py-3 text-sm font-bold text-blue-700 transition active:scale-[0.98] hover:-translate-y-0.5 hover:bg-blue-50"
             >
               <Mail className="h-4 w-4" />
               <span>{t.ctaContact}</span>
@@ -107,7 +126,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           </div>
         </motion.div>
 
-        {/* Right: Holographic Avatar Card */}
+        {/* Right: Crisp Studio Avatar Card */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -115,9 +134,9 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           className="flex justify-center lg:col-span-5"
         >
           <div className="group relative">
-            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-sky-500 via-purple-500 to-amber-400 opacity-60 blur-xl transition duration-500 group-hover:opacity-90" />
-            <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-slate-900/80 p-3 backdrop-blur-xl">
-              <div className="relative h-72 w-72 overflow-hidden rounded-2xl sm:h-80 sm:w-80">
+            <div className="absolute -inset-2 rounded-3xl bg-yellow-400 opacity-70 blur-md transition duration-500 group-hover:opacity-100" />
+            <div className="relative overflow-hidden rounded-3xl border-2 border-blue-700 bg-white p-3 shadow-2xl">
+              <div className="relative h-72 w-72 overflow-hidden rounded-2xl bg-blue-50 sm:h-80 sm:w-80">
                 <Image
                   src={PROFILE.avatar}
                   alt={PROFILE.name}
@@ -126,9 +145,11 @@ export default function HeroSection({ lang }: { lang: Lang }) {
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="mt-3 flex items-center justify-between px-1 text-xs text-slate-300">
-                <span className="font-mono text-sky-400">@{PROFILE.handle}</span>
-                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-medium text-emerald-300">
+              <div className="mt-3 flex items-center justify-between px-1 text-xs">
+                <span className="font-mono font-bold text-blue-700">
+                  @{PROFILE.handle}
+                </span>
+                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-bold text-emerald-700">
                   ● Open to Work
                 </span>
               </div>
@@ -137,10 +158,8 @@ export default function HeroSection({ lang }: { lang: Lang }) {
         </motion.div>
       </div>
 
-      {/* Bottom 3D interaction hint */}
-      <div className="pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2 text-xs font-medium tracking-widest text-slate-400 uppercase">
-        {t.scrollHint}
-      </div>
+      {/* Bottom Sunshine Yellow Ticker */}
+      <TickerRibbon bgClass="bg-yellow-400" textClass="text-slate-900" />
     </section>
   );
 }

@@ -13,7 +13,7 @@ export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white selection:bg-sky-500/30 selection:text-sky-200">
+    <main className="min-h-screen bg-slate-50 text-slate-900 selection:bg-blue-600 selection:text-white">
       <Navbar lang={lang} setLang={setLang} />
       <HeroSection lang={lang} />
       <AboutSection lang={lang} />
