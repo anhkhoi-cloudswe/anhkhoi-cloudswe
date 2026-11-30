@@ -66,9 +66,10 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              whileHover={{ y: -6, scale: 1.01 }}
-              className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-xl transition-colors hover:border-sky-400/40"
+              transition={{ type: "spring", stiffness: 260, damping: 24, delay: idx * 0.06 }}
+              whileHover={{ y: -6, scale: 1.015 }}
+              whileTap={{ scale: 0.99 }}
+              className="group relative flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-slate-900/60 p-6 shadow-xl shadow-black/20 backdrop-blur-2xl transition-colors hover:border-sky-400/40"
             >
               <div>
                 <div

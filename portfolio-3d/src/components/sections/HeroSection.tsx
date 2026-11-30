@@ -78,17 +78,28 @@ export default function HeroSection({ lang }: { lang: Lang }) {
             &ldquo;{PROFILE.quote[lang]}&rdquo;
           </p>
 
+          {/* Signature Cloud / Backend Terminal Pill */}
+          <div className="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-slate-900/75 px-3.5 py-2 font-mono text-xs text-slate-300 backdrop-blur-xl">
+            <span className="text-emerald-400">❯</span>
+            <span>
+              <span className="text-sky-400">cloud</span>.deploy(
+              <span className="text-amber-300">&quot;go-gin&quot;</span>,{" "}
+              <span className="text-purple-300">&quot;aws-ecs&quot;</span>,{" "}
+              <span className="text-cyan-300">&quot;threejs&quot;</span>)
+            </span>
+          </div>
+
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:bg-sky-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition active:scale-[0.98] hover:-translate-y-0.5 hover:bg-sky-400"
             >
               <span>{t.ctaProjects}</span>
               <ArrowDownRight className="h-4 w-4" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-400/50 hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.05] px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl transition active:scale-[0.98] hover:-translate-y-0.5 hover:border-sky-400/50 hover:bg-white/10"
             >
               <Mail className="h-4 w-4" />
               <span>{t.ctaContact}</span>
