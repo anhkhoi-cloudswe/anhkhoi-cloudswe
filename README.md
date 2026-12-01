@@ -63,7 +63,7 @@ I am a 3rd-year **Software Engineering** student at **FPT University**
 * **Repository:** [coursera-helper](https://github.com/anhkhoi-cloudswe/coursera-helper)
 * **Live Demo (Web App):** https://coursera-helper.vercel.app
 * **Role:** Solo Full-Stack Developer & Extension Architect
-* **Core Stack:** JavaScript (ES6+), Chrome Extension (Manifest V3), Google Gemini 3.6/3.8 Flash API, HTML5/CSS3 (Glassmorphism), Marked.js, Vercel.
+* **Core Stack:** JavaScript (ES6+), Chrome Extension (Manifest V3), HTML5/CSS3 (Glassmorphism), Marked.js, Vercel.
 
 ---
 
