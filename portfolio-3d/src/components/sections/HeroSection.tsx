@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, Mail, Sparkles } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/profile";
 
@@ -20,15 +20,18 @@ function TickerRibbon({
   bgClass,
   textClass,
   direction = "left",
+  lang = "en",
 }: {
   bgClass: string;
   textClass: string;
   direction?: "left" | "right";
+  lang?: Lang;
 }) {
-  const items = Array.from(
-    { length: 8 },
-    () => "ANH KHOI ✦ SOFTWARE ENGINEER ✦ AWS CLOUD"
-  );
+  const label =
+    lang === "vi"
+      ? "ANH KHOI ✦ KỸ SƯ PHẦN MỀM ✦ AWS CLOUD"
+      : "ANH KHOI ✦ SOFTWARE ENGINEER ✦ AWS CLOUD";
+  const items = Array.from({ length: 8 }, () => label);
   const animClass =
     direction === "left" ? "animate-marquee-left" : "animate-marquee-right";
 
@@ -54,23 +57,25 @@ function TickerRibbon({
 
 export default function HeroSection({ lang }: { lang: Lang }) {
   const [roleIndex, setRoleIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
   const roles = PROFILE.roles[lang];
   const t = UI_COPY[lang].hero;
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
     const interval = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % roles.length);
     }, 2800);
     return () => clearInterval(interval);
-  }, [roles.length]);
+  }, [roles.length, shouldReduceMotion]);
 
   return (
     <section
       id="hero"
-      className="bg-grid-paper relative flex min-h-screen flex-col justify-between overflow-hidden pt-20"
+      className="bg-grid-paper relative flex min-h-[100dvh] flex-col justify-between overflow-hidden pt-20"
     >
       {/* Top Cobalt Blue Ticker */}
-      <TickerRibbon bgClass="bg-blue-700" textClass="text-white" />
+      <TickerRibbon bgClass="bg-blue-700" textClass="text-white" lang={lang} />
 
       {/* 3D Background Canvas */}
       <div
@@ -80,14 +85,36 @@ export default function HeroSection({ lang }: { lang: Lang }) {
         <HeroScene />
       </div>
 
-      <div className="relative z-20 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 py-8 sm:gap-12 sm:px-6 sm:py-12 lg:grid-cols-12">
+      <div className="relative z-20 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 px-4 py-6 sm:gap-12 sm:px-6 sm:py-12 lg:grid-cols-12">
         {/* Left: Intro & CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="rounded-3xl border border-blue-200/80 bg-white/90 p-6 shadow-xl shadow-blue-900/5 backdrop-blur-xl sm:p-8 lg:col-span-7"
+          transition={{ duration: shouldReduceMotion ? 0 : 0.7 }}
+          className="rounded-3xl border border-blue-200/80 bg-white/92 p-5 shadow-xl shadow-blue-900/5 backdrop-blur-xl sm:p-8 lg:col-span-7"
         >
+          {/* Mobile-only compact profile header so avatar + status are visible above the fold */}
+          <div className="mb-4 flex items-center gap-3.5 lg:hidden">
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-blue-700 bg-blue-50 shadow-md">
+              <Image
+                src={PROFILE.avatar}
+                alt={PROFILE.name}
+                fill
+                unoptimized
+                priority
+                className="object-cover"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate font-mono text-xs font-bold text-blue-700">
+                @{PROFILE.handle}
+              </p>
+              <span className="mt-1 inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                ● {lang === "vi" ? "Sẵn sàng nhận việc" : "Open to Work"}
+              </span>
+            </div>
+          </div>
+
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-blue-700 sm:mb-4 sm:px-4 sm:py-1.5">
             <Sparkles className="h-3.5 w-3.5" />
             <span>
@@ -136,12 +163,15 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           </div>
         </motion.div>
 
-        {/* Right: Crisp Studio Avatar Card */}
+        {/* Right: Crisp Studio Avatar Card (Desktop) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="flex justify-center lg:col-span-5"
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.8,
+            delay: shouldReduceMotion ? 0 : 0.15,
+          }}
+          className="hidden justify-center lg:col-span-5 lg:flex"
         >
           <div className="group relative">
             <div className="absolute -inset-2 rounded-3xl bg-yellow-400 opacity-70 blur-md transition duration-500 group-hover:opacity-100" />
@@ -181,6 +211,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
         bgClass="bg-yellow-400"
         textClass="text-slate-900"
         direction="right"
+        lang={lang}
       />
     </section>
   );

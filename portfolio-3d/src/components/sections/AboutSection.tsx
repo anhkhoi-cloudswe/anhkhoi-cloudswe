@@ -4,6 +4,73 @@ import { motion } from "framer-motion";
 import { Cloud, Code2, Cpu, Layers } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/profile";
 
+function TechLogo({ name }: { name: string }) {
+  const cls = "h-4 w-4 shrink-0";
+  switch (name) {
+    case "Go":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} fill="#00ADD8" aria-hidden="true">
+          <path d="M1.8 11.4c-.3 0-.4-.2-.3-.4l.8-1.1c.2-.2.5-.4.8-.4h6.8c.3 0 .4.2.3.5l-.4 1c-.1.2-.4.4-.7.4H1.8zm-1.5 2.5c-.3 0-.4-.2-.3-.4l.8-1.1c.2-.2.5-.4.8-.4h8.6c.3 0 .4.2.4.5l-.2 1c0 .2-.3.4-.6.4H.3zm3.6 2.5c-.3 0-.4-.2-.2-.5l.6-.9c.2-.2.5-.4.8-.4h4.5c.3 0 .4.2.4.5l-.1.9c0 .2-.3.4-.6.4H3.9zm13.4-8.2c-2.6 0-4.7 1.8-4.7 4.4 0 2.5 1.9 4.3 4.5 4.3 2.7 0 4.8-1.8 4.8-4.4 0-2.5-2-4.3-4.6-4.3zm-.1 6.7c-1.3 0-2.2-1-2.2-2.3 0-1.4.9-2.4 2.2-2.4 1.3 0 2.2 1 2.2 2.4 0 1.3-.9 2.3-2.2 2.3z" />
+        </svg>
+      );
+    case "TypeScript":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+          <rect width="24" height="24" rx="4" fill="#3178C6" />
+          <path d="M13.5 11.5h2.2v7h-1.8v-7h-2.1V10h5.8v1.5h-2.1zm4.6 5.2c.4.3.9.5 1.5.5.7 0 1.1-.3 1.1-.7 0-.4-.3-.6-1.1-.9-1.2-.4-1.9-1-1.9-2.1 0-1.2 1-2 2.5-2 .8 0 1.4.2 1.9.5l-.5 1.4c-.4-.2-.8-.4-1.4-.4-.6 0-.9.2-.9.6 0 .4.3.6 1.2.9 1.2.4 1.8 1 1.8 2.1 0 1.3-1 2.1-2.6 2.1-.9 0-1.7-.2-2.2-.6l.6-1.4z" fill="#fff" />
+        </svg>
+      );
+    case "Next.js":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#0F172A" />
+          <path d="M8.5 16.5V7.8l8.8 11.2M15.5 7.8v5.5" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+        </svg>
+      );
+    case "React":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} fill="none" stroke="#087EA4" strokeWidth="1.4" aria-hidden="true">
+          <circle cx="12" cy="12" r="2" fill="#087EA4" stroke="none" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.5" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)" />
+        </svg>
+      );
+    case "AWS":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} fill="none" aria-hidden="true">
+          <path d="M5 15.5c4.5 2.8 9.5 2.8 14 0" stroke="#FF9900" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M16.5 14l2.8.8-.8 2.7" stroke="#FF9900" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="4" y="12.5" fontSize="8" fontWeight="800" fill="#0F172A">AWS</text>
+        </svg>
+      );
+    case "Docker":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} fill="#2496ED" aria-hidden="true">
+          <path d="M13 7h2v2h-2V7zm-3 0h2v2h-2V7zm0 3h2v2h-2v-2zm-3 0h2v2H7v-2zm6 0h2v2h-2v-2zm3 0h2v2h-2v-2zm4.8 1.4c-.5-.3-1.6-.4-2.3-.2-.2-.9-.9-1.6-1.6-2l-.4-.2-.2.4c-.3.6-.4 1.5-.1 2.2-.4.2-1 .3-1.4.3H2.6l-.1.5c-.2 1.7.3 3.4 1.3 4.6 1.2 1.4 3 2.1 5.3 2.1 4.8 0 8.5-2.2 10.2-6.2.7 0 2.1 0 2.8-1.3l.1-.2-.4-.4z" />
+        </svg>
+      );
+    case "PostgreSQL":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} fill="#336791" aria-hidden="true">
+          <path d="M12 3C7.5 3 4 6.2 4 10.3c0 2.4 1.2 4.5 3 5.8v3.4c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5v-1.8h2v1.8c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5v-3.4c1.8-1.3 3-3.4 3-5.8C20 6.2 16.5 3 12 3z" />
+        </svg>
+      );
+    case "Tailwind CSS":
+      return (
+        <svg viewBox="0 0 24 24" className={cls} fill="#06B6D4" aria-hidden="true">
+          <path d="M12 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3.9 1 2 2 4.6 2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3-.9-1-2-2-4.6-2zM7 12c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3.9 1 2 2 4.6 2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3-.9-1-2-2-4.6-2z" />
+        </svg>
+      );
+    default:
+      return (
+        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded bg-blue-100 text-[9px] font-black text-blue-700" aria-hidden="true">
+          {name.slice(0, 2).toUpperCase()}
+        </span>
+      );
+  }
+}
+
 const CAPABILITIES = {
   en: [
     {
@@ -82,9 +149,10 @@ export default function AboutSection({ lang }: { lang: Lang }) {
             {PROFILE.techStack.map((tech) => (
               <span
                 key={tech.name}
-                className="rounded-xl border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-sm transition hover:border-blue-600 hover:text-blue-700"
+                className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-blue-600 hover:text-blue-700"
               >
-                {tech.name}
+                <TechLogo name={tech.name} />
+                <span>{tech.name}</span>
               </span>
             ))}
           </div>

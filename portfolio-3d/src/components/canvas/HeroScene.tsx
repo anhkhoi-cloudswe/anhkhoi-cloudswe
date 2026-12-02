@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, Line, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
@@ -348,9 +348,20 @@ function Artwork() {
 }
 
 export default function HeroScene() {
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   return (
     <div className="h-full w-full [&_canvas]:h-full [&_canvas]:w-full">
       <Canvas
+        frameloop={reducedMotion ? "demand" : "always"}
         dpr={[1, 1.5]}
         camera={{ position: [0, 0, 8.5], fov: 48 }}
         gl={{ antialias: true, alpha: true }}
