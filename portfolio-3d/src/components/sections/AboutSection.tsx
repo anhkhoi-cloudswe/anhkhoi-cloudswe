@@ -1,18 +1,55 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { Cpu } from "lucide-react";
+import { Cloud, Code2, Cpu, Layers } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/profile";
 
-const TechOrbit = dynamic(() => import("@/components/canvas/TechOrbit"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-[380px] w-full items-center justify-center rounded-3xl border border-blue-200 bg-blue-50/50">
-      <div className="h-24 w-24 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600" />
-    </div>
-  ),
-});
+const CAPABILITIES = {
+  en: [
+    {
+      icon: Cloud,
+      title: "Cloud-Native & DevOps",
+      desc: "AWS, Docker, Kubernetes, CI/CD pipelines & resilient microservices.",
+    },
+    {
+      icon: Code2,
+      title: "Full-Stack Engineering",
+      desc: "Next.js, TypeScript, React, Node.js, Python & clean REST/GraphQL APIs.",
+    },
+    {
+      icon: Cpu,
+      title: "AI & Automation",
+      desc: "LLM workflows, n8n/agent orchestration & intelligent developer tools.",
+    },
+    {
+      icon: Layers,
+      title: "Interactive 3D & UI/UX",
+      desc: "Three.js, WebGL, Framer Motion & high-craft responsive interfaces.",
+    },
+  ],
+  vi: [
+    {
+      icon: Cloud,
+      title: "Cloud-Native & DevOps",
+      desc: "AWS, Docker, Kubernetes, CI/CD pipelines & kiến trúc microservices.",
+    },
+    {
+      icon: Code2,
+      title: "Kỹ thuật Full-Stack",
+      desc: "Next.js, TypeScript, React, Node.js, Python & thiết kế API tối ưu.",
+    },
+    {
+      icon: Cpu,
+      title: "AI & Tự động hóa",
+      desc: "Quy trình LLM, tích hợp AI agent & công cụ tự động hóa thông minh.",
+    },
+    {
+      icon: Layers,
+      title: "3D Tương tác & UI/UX",
+      desc: "Three.js, WebGL, Framer Motion & giao diện web mượt mà, tinh tế.",
+    },
+  ],
+} as const;
 
 export default function AboutSection({ lang }: { lang: Lang }) {
   const t = UI_COPY[lang].about;
@@ -60,12 +97,26 @@ export default function AboutSection({ lang }: { lang: Lang }) {
           transition={{ duration: 0.6 }}
           className="lg:col-span-6"
         >
-          <div className="rounded-3xl border-2 border-blue-200 bg-white/90 p-4 shadow-xl shadow-blue-900/5 backdrop-blur-md">
-            <div className="mb-2 flex items-center gap-2 px-2 text-xs font-bold text-blue-700">
-              <Cpu className="h-4 w-4" />
-              <span>{t.stackTitle}</span>
-            </div>
-            <TechOrbit />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {CAPABILITIES[lang].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="group rounded-2xl border border-blue-100 bg-white/90 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+                >
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-sm font-bold text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </motion.div>
       </div>
