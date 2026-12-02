@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, Mail, Sparkles } from "lucide-react";
+import { ArrowDownRight, Mail } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/profile";
 
 const HeroScene = dynamic(() => import("@/components/canvas/HeroScene"), {

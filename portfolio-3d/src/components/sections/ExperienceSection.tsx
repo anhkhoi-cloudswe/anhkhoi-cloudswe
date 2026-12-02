@@ -13,7 +13,7 @@ export default function ExperienceSection({ lang }: { lang: Lang }) {
       : "Kinh nghiệm Cloud & Nền tảng Học thuật";
 
   return (
-    <section className="relative border-y border-blue-100 bg-white py-20 text-slate-900">
+    <section className="bg-grid-paper relative border-y border-blue-100 py-16 text-slate-900 sm:py-20">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-10">
           <p className="flex items-center gap-2 text-xs font-extrabold tracking-widest text-blue-700 uppercase">

@@ -202,16 +202,6 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                         <span>{t.liveDemo}</span>
                       </a>
                     )}
-
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:border-blue-600 hover:text-blue-700"
-                    >
-                      <Code2 className="h-3.5 w-3.5" />
-                      <span>{t.sourceCode}</span>
-                    </a>
                   </div>
                 </div>
 
@@ -253,9 +243,16 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                       <div className="flex w-full items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-white/95 uppercase">
                           <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-300" />
-                          {lang === "vi"
-                            ? "Rê chuột đổi ảnh · Nhấn xem chi tiết"
-                            : "Hover to preview · Click for case study"}
+                          <span className="hidden sm:inline">
+                            {lang === "vi"
+                              ? "Rê chuột đổi ảnh · Nhấn xem chi tiết"
+                              : "Hover to preview · Click for case study"}
+                          </span>
+                          <span className="sm:hidden">
+                            {lang === "vi"
+                              ? "Nhấn xem chi tiết"
+                              : "Tap for case study"}
+                          </span>
                         </span>
                         <span className="shrink-0 whitespace-nowrap rounded-lg border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
                           0{images.length}{" "}
@@ -296,12 +293,15 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm sm:p-6"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={storyModal.project.title}
               initial={{ scale: 0.96, opacity: 0, y: 12 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 12 }}
               transition={{ duration: 0.22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/15 bg-slate-900 p-5 text-white shadow-2xl sm:p-7"
+              className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/15 bg-slate-900 p-5 text-white shadow-2xl [scrollbar-color:rgba(148,163,184,0.35)_transparent] [scrollbar-width:thin] sm:p-7"
             >
               {/* Modal Header */}
               <div className="mb-5 flex items-start justify-between gap-4">
@@ -472,15 +472,6 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     )}
-                    <a
-                      href={storyModal.project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/20"
-                    >
-                      <Code2 className="h-3.5 w-3.5" />
-                      <span>{t.sourceCode}</span>
-                    </a>
                   </div>
                 </div>
               </div>
