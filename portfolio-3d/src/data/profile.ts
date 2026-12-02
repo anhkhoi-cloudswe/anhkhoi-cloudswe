@@ -145,8 +145,9 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/anhkhoi-cloudswe/fpt-event-management-system",
     accentColor: "#FF9900",
     images: [
-      "/images/projects/fpt-event-1.jpg",
-      "/images/projects/fpt-event-2.jpg",
+      "/images/projects/fems-1.png",
+      "/images/projects/fems-2.png",
+      "/images/projects/fems-3.png",
     ],
   },
   {
@@ -178,8 +179,9 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/anhkhoi-cloudswe/Mat_Danh_Bo_Bia",
     accentColor: "#A855F7",
     images: [
-      "/images/projects/bo-bia-1.jpg",
-      "/images/projects/bo-bia-2.jpg",
+      "/images/projects/bo-bia-1.png",
+      "/images/projects/bo-bia-2.png",
+      "/images/projects/bo-bia-3.png",
     ],
   },
   {
@@ -219,8 +221,8 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/anhkhoi-cloudswe/famlykin",
     accentColor: "#10B981",
     images: [
-      "/images/projects/famlykin-1.jpg",
-      "/images/projects/famlykin-2.jpg",
+      "/images/projects/famlykin-1.png",
+      "/images/projects/famlykin-2.png",
     ],
   },
   {
@@ -259,8 +261,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/anhkhoi-cloudswe/MarkItDown.UI",
     accentColor: "#F59E0B",
     images: [
-      "/images/projects/markitdown-1.jpg",
-      "/images/projects/markitdown-2.jpg",
+      "/images/projects/markitdown-1.png",
     ],
   },
   {
@@ -295,6 +296,11 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://coursera-helper.vercel.app",
     githubUrl: "https://github.com/anhkhoi-cloudswe/coursera-helper",
     accentColor: "#38BDF8",
+    images: [
+      "/images/projects/coursera-1.png",
+      "/images/projects/coursera-2.png",
+      "/images/projects/coursera-3.png",
+    ],
   },
 ];
 
