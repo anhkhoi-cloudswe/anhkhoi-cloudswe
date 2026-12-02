@@ -84,7 +84,15 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={
+              lang === "vi"
+                ? mobileOpen
+                  ? "Đóng menu"
+                  : "Mở menu"
+                : mobileOpen
+                  ? "Close menu"
+                  : "Open menu"
+            }
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-blue-200 bg-blue-50/70 text-blue-700 transition hover:bg-blue-100 sm:hidden"
           >
             {mobileOpen ? (
@@ -97,23 +105,21 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
       </nav>
 
       {/* Mobile Dropdown Menu */}
-      {mobileOpen && (
-        <div
-          id="mobile-menu"
-          className="mt-2 flex flex-col gap-1 rounded-2xl border border-blue-200/80 bg-white/95 p-3 shadow-xl shadow-blue-900/10 backdrop-blur-xl sm:hidden"
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      )}
+      <div
+        id="mobile-menu"
+        className={`${mobileOpen ? "flex" : "hidden"} mt-2 flex-col gap-1 rounded-2xl border border-blue-200/80 bg-white/95 p-3 shadow-xl shadow-blue-900/10 backdrop-blur-xl sm:hidden`}
+      >
+        {navLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            onClick={() => setMobileOpen(false)}
+            className="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
     </header>
   );
 }

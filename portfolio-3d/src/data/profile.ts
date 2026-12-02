@@ -38,8 +38,8 @@ export const PROFILE = {
     ],
   },
   about: {
-    en: "I am a 3rd-year Software Engineering student at FPT University, passionate about building scalable cloud-native backends, full-stack web platforms, AI-powered tools, and interactive 3D/game experiences.",
-    vi: "Mình là sinh viên năm 3 ngành Kỹ thuật Phần mềm tại Đại học FPT, đam mê xây dựng hệ thống Backend Cloud-Native có khả năng mở rộng, nền tảng web Full-Stack, công cụ AI và trải nghiệm 3D/Game tương tác.",
+    en: "I am a final-year Software Engineering student at FPT University, passionate about building scalable cloud-native backends, full-stack web platforms, AI-powered tools, and interactive 3D/game experiences.",
+    vi: "Mình là sinh viên năm cuối ngành Kỹ thuật Phần mềm tại Đại học FPT, đam mê xây dựng hệ thống Backend Cloud-Native có khả năng mở rộng, nền tảng web Full-Stack, công cụ AI và trải nghiệm 3D/Game tương tác.",
   },
   socials: [
     {

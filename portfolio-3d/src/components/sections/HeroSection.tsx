@@ -73,7 +73,10 @@ export default function HeroSection({ lang }: { lang: Lang }) {
       <TickerRibbon bgClass="bg-blue-700" textClass="text-white" />
 
       {/* 3D Background Canvas */}
-      <div className="pointer-events-auto absolute inset-0 z-0 opacity-50 sm:opacity-90">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-50 sm:opacity-90"
+      >
         <HeroScene />
       </div>
 
