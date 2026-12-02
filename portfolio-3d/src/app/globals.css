@@ -39,3 +39,34 @@
   width: max-content;
   animation: marquee-right 28s linear infinite;
 }
+
+
+:root {
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-preview-image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-premium);
+}
+
+.project-preview-image.is-selected {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-preview:hover .project-preview-image--0 {
+    opacity: 0;
+  }
+  .project-preview:hover .project-preview-image--1 {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview-image {
+    transition: none;
+  }
+}
