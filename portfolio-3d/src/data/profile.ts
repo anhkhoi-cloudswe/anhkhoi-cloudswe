@@ -63,6 +63,7 @@ export const PROFILE = {
     { name: "Go", color: "#00ADD8" },
     { name: "TypeScript", color: "#3178C6" },
     { name: "Next.js", color: "#FFFFFF" },
+    { name: "Tailwind CSS", color: "#06B6D4" },
     { name: "React", color: "#61DAFB" },
     { name: "Three.js", color: "#049EF4" },
     { name: "Python", color: "#3776AB" },

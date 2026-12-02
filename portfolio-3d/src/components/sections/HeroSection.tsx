@@ -58,15 +58,16 @@ function TickerRibbon({
 export default function HeroSection({ lang }: { lang: Lang }) {
   const [roleIndex, setRoleIndex] = useState(0);
   const framerReducedMotion = useReducedMotion();
-  const [mqReducedMotion, setMqReducedMotion] = useState(false);
-  const shouldReduceMotion = Boolean(framerReducedMotion || mqReducedMotion);
+  const [shouldReduceMotion, setShouldReduceMotion] = useState(
+    Boolean(framerReducedMotion),
+  );
   const roles = PROFILE.roles[lang];
   const t = UI_COPY[lang].hero;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setMqReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setMqReducedMotion(e.matches);
+    const onChange = (e: MediaQueryListEvent) =>
+      setShouldReduceMotion(e.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
