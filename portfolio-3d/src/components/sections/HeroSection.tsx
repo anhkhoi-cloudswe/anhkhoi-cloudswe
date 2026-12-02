@@ -73,24 +73,27 @@ export default function HeroSection({ lang }: { lang: Lang }) {
       <TickerRibbon bgClass="bg-blue-700" textClass="text-white" />
 
       {/* 3D Background Canvas */}
-      <div className="pointer-events-auto absolute inset-0 z-0 opacity-95">
+      <div className="pointer-events-auto absolute inset-0 z-0 opacity-50 sm:opacity-90">
         <HeroScene />
       </div>
 
-      <div className="relative z-20 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-12 lg:grid-cols-12">
+      <div className="relative z-20 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 py-8 sm:gap-12 sm:px-6 sm:py-12 lg:grid-cols-12">
         {/* Left: Intro & CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="rounded-3xl border border-blue-200/80 bg-white/80 p-8 shadow-xl shadow-blue-900/5 backdrop-blur-xl lg:col-span-7"
+          className="rounded-3xl border border-blue-200/80 bg-white/90 p-6 shadow-xl shadow-blue-900/5 backdrop-blur-xl sm:p-8 lg:col-span-7"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-blue-700">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-blue-700 sm:mb-4 sm:px-4 sm:py-1.5">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>{PROFILE.university} • AWS Intern Alumnus</span>
+            <span>
+              {PROFILE.university} •{" "}
+              {lang === "vi" ? "Cựu Thực tập sinh AWS" : "AWS Intern Alumnus"}
+            </span>
           </div>
 
-          <h1 className="text-4xl font-black tracking-tight text-slate-900 sm:text-6xl">
+          <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-6xl">
             {t.greeting}{" "}
             <span className="text-blue-700">{PROFILE.name}</span>
           </h1>
@@ -143,7 +146,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
               <div
                 onContextMenu={(e) => e.preventDefault()}
                 onDragStart={(e) => e.preventDefault()}
-                className="relative h-72 w-72 select-none overflow-hidden rounded-2xl bg-blue-50 sm:h-80 sm:w-80"
+                className="relative h-64 w-64 select-none overflow-hidden rounded-2xl bg-blue-50 sm:h-80 sm:w-80"
               >
                 <Image
                   src={PROFILE.avatar}
@@ -162,7 +165,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
                   @{PROFILE.handle}
                 </span>
                 <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-bold text-emerald-700">
-                  ● Open to Work
+                  ● {lang === "vi" ? "Sẵn sàng nhận việc" : "Open to Work"}
                 </span>
               </div>
             </div>

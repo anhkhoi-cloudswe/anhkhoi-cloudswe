@@ -142,7 +142,7 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                         style={{ backgroundColor: project.accentColor }}
                       />
                       <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-blue-700 uppercase">
-                        {project.category}
+                        {t[project.category]}
                       </span>
                     </div>
 
