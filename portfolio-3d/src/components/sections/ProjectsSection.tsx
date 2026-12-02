@@ -28,6 +28,7 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
   const [selectedScreens, setSelectedScreens] = useState<
     Record<string, number>
   >({});
+  const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
   const [storyModal, setStoryModal] = useState<StoryModalState | null>(null);
   const t = UI_COPY[lang].projects;
 
@@ -110,13 +111,17 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
           {filtered.map((project, idx) => {
             const images = project.images ?? [];
             const activeIndex = selectedScreens[project.id] ?? 0;
+            const isHovered = hoveredProjectId === project.id;
+            const displayIndex =
+              isHovered && images.length > 1
+                ? (activeIndex + 1) % images.length
+                : activeIndex;
 
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
                   type: "spring",
                   stiffness: 240,
@@ -212,14 +217,18 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
 
                 {/* Right Column: Large Interactive Preview */}
                 {images.length > 0 && (
-                  <figure className="project-preview relative order-first aspect-[16/10] w-full overflow-hidden rounded-2xl border border-blue-100 bg-slate-100 shadow-inner lg:order-last">
+                  <figure
+                    onMouseEnter={() => setHoveredProjectId(project.id)}
+                    onMouseLeave={() => setHoveredProjectId(null)}
+                    className="relative order-first aspect-[16/10] w-full overflow-hidden rounded-2xl border border-blue-100 bg-slate-100 shadow-inner lg:order-last"
+                  >
                     {images.map((src, imgIdx) => {
-                      const isSelected = imgIdx === activeIndex;
+                      const isVisible = imgIdx === displayIndex;
                       return (
                         <div
                           key={src}
-                          className={`project-preview-image project-preview-image--${imgIdx} absolute inset-0 ${
-                            isSelected ? "is-selected" : ""
+                          className={`absolute inset-0 transition-opacity duration-500 ease-out ${
+                            isVisible ? "z-10 opacity-100" : "z-0 opacity-0"
                           }`}
                         >
                           <Image
@@ -239,16 +248,16 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                         setStoryModal({ project, index: activeIndex })
                       }
                       aria-label={`Open ${project.title} case study`}
-                      className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-slate-950/75 via-transparent to-transparent p-4 text-left transition-colors duration-300 hover:from-slate-950/85"
+                      className="absolute inset-0 z-20 flex flex-col justify-end bg-gradient-to-t from-slate-950/75 via-transparent to-transparent p-4 text-left transition-colors duration-300 hover:from-slate-950/85"
                     >
                       <div className="flex w-full items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-white/95 uppercase">
-                          <Sparkles className="h-3.5 w-3.5 text-blue-300" />
+                          <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-300" />
                           {lang === "vi"
                             ? "Rê chuột đổi ảnh · Nhấn xem chi tiết"
                             : "Hover to preview · Click for case study"}
                         </span>
-                        <span className="rounded-lg border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+                        <span className="shrink-0 whitespace-nowrap rounded-lg border border-white/25 bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
                           0{images.length}{" "}
                           {lang === "vi" ? "ẢNH" : "SCREENS"}
                         </span>
@@ -263,7 +272,7 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                           cycleScreen(project.id, images.length);
                         }}
                         aria-label="Switch preview screenshot"
-                        className="absolute top-3 right-3 z-10 rounded-lg border border-white/25 bg-black/50 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-sm transition hover:bg-black/75"
+                        className="absolute top-3 right-3 z-30 rounded-lg border border-white/25 bg-black/50 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-sm transition hover:bg-black/75"
                       >
                         0{activeIndex + 1} / 0{images.length} →
                       </button>
