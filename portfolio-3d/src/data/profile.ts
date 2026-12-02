@@ -314,7 +314,7 @@ export const UI_COPY = {
     },
     hero: {
       greeting: "Hey! I'm",
-      ctaProjects: "Explore 3D Projects",
+      ctaProjects: "Explore Projects",
       ctaContact: "Get In Touch",
       scrollHint: "Drag 3D Core • Scroll to Explore",
     },
