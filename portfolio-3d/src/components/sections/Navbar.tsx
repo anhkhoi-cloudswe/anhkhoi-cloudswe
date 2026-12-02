@@ -30,12 +30,12 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
 
   return (
     <header className="fixed top-4 left-1/2 z-50 w-[92%] max-w-5xl -translate-x-1/2">
-      <nav className="flex items-center justify-between rounded-2xl border border-blue-200/80 bg-white/90 px-4 py-3 shadow-lg shadow-blue-900/5 backdrop-blur-xl sm:px-5">
+      <nav className="flex items-center justify-between gap-2 rounded-2xl border border-blue-200/80 bg-white/90 px-3 py-2.5 shadow-lg shadow-blue-900/5 backdrop-blur-xl sm:px-5 sm:py-3">
         <a
           href="#hero"
-          className="flex items-center gap-2 text-sm font-extrabold tracking-wider text-blue-700"
+          className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-extrabold tracking-wide text-blue-700 sm:gap-2 sm:text-sm sm:tracking-wider"
         >
-          <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600 sm:h-2.5 sm:w-2.5" />
           <span>{PROFILE.handle}</span>
         </a>
 

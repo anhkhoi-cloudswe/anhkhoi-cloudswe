@@ -39,9 +39,14 @@ function TechLogo({ name }: { name: string }) {
     case "AWS":
       return (
         <svg viewBox="0 0 24 24" className={cls} fill="none" aria-hidden="true">
-          <path d="M5 15.5c4.5 2.8 9.5 2.8 14 0" stroke="#FF9900" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M16.5 14l2.8.8-.8 2.7" stroke="#FF9900" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="4" y="12.5" fontSize="8" fontWeight="800" fill="#0F172A">AWS</text>
+          <path
+            d="M6.5 14.5h10.8a3.2 3.2 0 0 0 .4-6.37A4.5 4.5 0 0 0 9 7.2a3.8 3.8 0 0 0-2.5 7.3Z"
+            stroke="#0F172A"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path d="M5.5 17.8c4.2 2.2 8.8 2.2 13 0" stroke="#FF9900" strokeWidth="2" strokeLinecap="round" />
+          <path d="M16.5 16.5l2.3.7-.7 2.2" stroke="#FF9900" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "Docker":
