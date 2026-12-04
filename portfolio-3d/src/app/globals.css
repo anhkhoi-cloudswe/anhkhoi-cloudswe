@@ -8,23 +8,30 @@
       linear-gradient(to bottom, rgba(29, 78, 216, 0.08) 1px, transparent 1px);
     background-size: 36px 36px;
   }
+  
+  /* GPU-accelerated scrolling */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
+/* Optimized marquee animations with will-change */
 @keyframes marquee-left {
   0% {
-    transform: translateX(0%);
+    transform: translateX(0%) translateZ(0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateZ(0);
   }
 }
 
 @keyframes marquee-right {
   0% {
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateZ(0);
   }
   100% {
-    transform: translateX(0%);
+    transform: translateX(0%) translateZ(0);
   }
 }
 
@@ -32,24 +39,29 @@
   display: flex;
   width: max-content;
   animation: marquee-left 28s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
   animation: marquee-right 28s linear infinite;
+  will-change: transform;
 }
 
 
 :root {
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
+/* Optimized image transitions */
 .project-preview-image {
   position: absolute;
   inset: 0;
   opacity: 0;
   transition: opacity 0.35s var(--ease-premium);
+  will-change: opacity;
 }
 
 .project-preview-image.is-selected {
@@ -65,15 +77,38 @@
   }
 }
 
+/* Performance optimization - reduce animations on low-end devices */
 @media (prefers-reduced-motion: reduce) {
   .project-preview-image {
     transition: none;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
+  
   .animate-marquee-left,
   .animate-marquee-right {
     animation: none;
   }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth scroll for entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better font rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Hardware acceleration for canvas */
+canvas {
+  transform: translateZ(0);
+  will-change: transform;
 }

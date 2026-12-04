@@ -57,12 +57,19 @@ function TickerRibbon({
 
 export default function HeroSection({ lang }: { lang: Lang }) {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [scrollY, setScrollY] = useState(0);
   const framerReducedMotion = useReducedMotion();
   const [shouldReduceMotion, setShouldReduceMotion] = useState(
     Boolean(framerReducedMotion),
   );
   const roles = PROFILE.roles[lang];
   const t = UI_COPY[lang].hero;
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -80,6 +87,8 @@ export default function HeroSection({ lang }: { lang: Lang }) {
     return () => clearInterval(interval);
   }, [roles.length, shouldReduceMotion]);
 
+  const parallaxOffset = scrollY * 0.5;
+
   return (
     <section
       id="hero"
@@ -92,6 +101,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 opacity-50 sm:opacity-90"
+        style={{ transform: `translateY(${parallaxOffset}px)` }}
       >
         <HeroScene />
       </div>
@@ -160,16 +170,16 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-700 px-3 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-700/25 transition active:scale-[0.98] hover:-translate-y-0.5 hover:bg-blue-600 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
+              className="group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-700 px-3 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-700/25 transition active:scale-[0.98] hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-xl hover:shadow-blue-700/30 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
             >
               <span>{t.ctaProjects}</span>
-              <ArrowDownRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+              <ArrowDownRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 sm:h-4 sm:w-4" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-blue-700 bg-white px-3 py-2.5 text-xs font-bold text-blue-700 transition active:scale-[0.98] hover:-translate-y-0.5 hover:bg-blue-50 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
+              className="group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-blue-700 bg-white px-3 py-2.5 text-xs font-bold text-blue-700 transition active:scale-[0.98] hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
             >
-              <Mail className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+              <Mail className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:scale-110 sm:h-4 sm:w-4" />
               <span>{t.ctaContact}</span>
             </a>
           </div>
@@ -217,6 +227,28 @@ export default function HeroSection({ lang }: { lang: Lang }) {
           </div>
         </motion.div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: scrollY > 100 ? 0 : 1 }}
+        className="relative z-20 mx-auto pb-6 text-center"
+      >
+        <div className="inline-flex flex-col items-center gap-2">
+          <span className="text-xs font-bold text-blue-700">
+            {t.scrollHint}
+          </span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            className="flex h-8 w-5 items-start justify-center rounded-full border-2 border-blue-700 p-1"
+          >
+            <motion.div
+              className="h-1.5 w-1.5 rounded-full bg-blue-700"
+            />
+          </motion.div>
+        </div>
+      </motion.div>
 
       {/* Bottom Sunshine Yellow Ticker (scrolls Left -> Right) */}
       <TickerRibbon

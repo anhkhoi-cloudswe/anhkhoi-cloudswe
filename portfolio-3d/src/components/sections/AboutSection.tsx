@@ -150,15 +150,21 @@ export default function AboutSection({ lang }: { lang: Lang }) {
             {PROFILE.about[lang]}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-2.5">
+          <div className="tech-stack mt-8 flex flex-wrap gap-2.5" role="list" aria-label="Technology stack">
             {PROFILE.techStack.map((tech) => (
-              <span
+              <motion.span
                 key={tech.name}
-                className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-blue-600 hover:text-blue-700"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ scale: 1.08, y: -2 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3 }}
+                className="skill inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-blue-600 hover:bg-blue-50 hover:text-blue-700 hover:shadow-md"
+                role="listitem"
               >
                 <TechLogo name={tech.name} />
                 <span>{tech.name}</span>
-              </span>
+              </motion.span>
             ))}
           </div>
         </motion.div>

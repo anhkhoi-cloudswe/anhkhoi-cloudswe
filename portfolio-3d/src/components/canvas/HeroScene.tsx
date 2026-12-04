@@ -35,6 +35,54 @@ const MOBILE_BOTTOM_LINK = [
   new THREE.Vector3(1.3, -3.05, -0.8),
 ];
 
+function ParticleField() {
+  const pointsRef = useRef<THREE.Points>(null);
+  const { size } = useThree();
+  const mobile = size.width < 640;
+
+  const particleCount = mobile ? 80 : 150;
+  const positions = useMemo(() => {
+    const pos = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 20;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 20;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 10 - 5;
+    }
+    return pos;
+  }, [particleCount]);
+
+  useFrame(({ clock }) => {
+    if (pointsRef.current) {
+      pointsRef.current.rotation.y = clock.elapsedTime * 0.02;
+      const positions = pointsRef.current.geometry.attributes.position.array as Float32Array;
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3 + 1] += Math.sin(clock.elapsedTime + i) * 0.002;
+      }
+      pointsRef.current.geometry.attributes.position.needsUpdate = true;
+    }
+  });
+
+  return (
+    <points ref={pointsRef}>
+      <bufferGeometry>
+        <bufferAttribute
+          attach="attributes-position"
+          count={particleCount}
+          array={positions}
+          itemSize={3}
+        />
+      </bufferGeometry>
+      <pointsMaterial
+        size={mobile ? 0.03 : 0.05}
+        color="#60a5fa"
+        transparent
+        opacity={0.4}
+        sizeAttenuation
+      />
+    </points>
+  );
+}
+
 function DataLink({
   points,
   offset,
@@ -304,6 +352,7 @@ function Artwork() {
 
   return (
     <>
+      <ParticleField />
       <DataLink points={mobile ? MOBILE_TOP_LINK : DESKTOP_TOP_LINK} offset={0} />
       <DataLink
         points={mobile ? MOBILE_BOTTOM_LINK : DESKTOP_BOTTOM_LINK}
