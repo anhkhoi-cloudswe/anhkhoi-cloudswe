@@ -95,11 +95,10 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                 key={tab.key}
                 type="button"
                 onClick={() => setFilter(tab.key)}
-                className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                  filter === tab.key
+                className={`rounded-xl px-4 py-2 text-xs font-bold transition ${filter === tab.key
                     ? "bg-blue-700 text-white shadow-md shadow-blue-700/20"
                     : "border border-blue-200 bg-white text-slate-700 hover:border-blue-600 hover:text-blue-700"
-                }`}
+                  }`}
               >
                 {tab.label}
               </button>
@@ -217,9 +216,8 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                       return (
                         <div
                           key={src}
-                          className={`absolute inset-0 transition-opacity duration-500 ease-out ${
-                            isVisible ? "z-10 opacity-100" : "z-0 opacity-0"
-                          }`}
+                          className={`absolute inset-0 transition-opacity duration-500 ease-out ${isVisible ? "z-10 opacity-100" : "z-0 opacity-0"
+                            }`}
                         >
                           <Image
                             src={src}
@@ -356,13 +354,13 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                               setStoryModal((g) =>
                                 g
                                   ? {
-                                      ...g,
-                                      index:
-                                        (g.index -
-                                          1 +
-                                          (g.project.images?.length ?? 1)) %
-                                        (g.project.images?.length ?? 1),
-                                    }
+                                    ...g,
+                                    index:
+                                      (g.index -
+                                        1 +
+                                        (g.project.images?.length ?? 1)) %
+                                      (g.project.images?.length ?? 1),
+                                  }
                                   : null
                               )
                             }
@@ -377,11 +375,11 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                               setStoryModal((g) =>
                                 g
                                   ? {
-                                      ...g,
-                                      index:
-                                        (g.index + 1) %
-                                        (g.project.images?.length ?? 1),
-                                    }
+                                    ...g,
+                                    index:
+                                      (g.index + 1) %
+                                      (g.project.images?.length ?? 1),
+                                  }
                                   : null
                               )
                             }
@@ -405,11 +403,10 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                                 g ? { ...g, index: i } : null
                               )
                             }
-                            className={`relative h-14 w-24 overflow-hidden rounded-xl border-2 transition ${
-                              i === storyModal.index
+                            className={`relative h-14 w-24 overflow-hidden rounded-xl border-2 transition ${i === storyModal.index
                                 ? "border-blue-400"
                                 : "border-transparent opacity-55 hover:opacity-100"
-                            }`}
+                              }`}
                           >
                             <Image
                               src={src}

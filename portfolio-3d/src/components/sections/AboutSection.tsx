@@ -150,6 +150,30 @@ export default function AboutSection({ lang }: { lang: Lang }) {
             {PROFILE.about[lang]}
           </p>
 
+          <div className="mt-8 space-y-4">
+            <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-4">
+              <h3 className="font-bold text-slate-900">
+                {lang === "vi" ? "🎯 Chuyên môn chính" : "🎯 Core Expertise"}
+              </h3>
+              <p className="mt-2 text-sm text-slate-700">
+                {lang === "vi"
+                  ? "Phát triển Backend scalable, CI/CD pipeline, AWS infrastructure, real-time systems, và integration API."
+                  : "Building scalable backends, designing cloud architectures, optimizing performance, and crafting efficient APIs."}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4">
+              <h3 className="font-bold text-slate-900">
+                {lang === "vi" ? "💡 Yêu thích" : "💡 Passion"}
+              </h3>
+              <p className="mt-2 text-sm text-slate-700">
+                {lang === "vi"
+                  ? "Tạo ra những công cụ AI thông minh, trải nghiệm 3D tương tác, và giải quyết những thách thức phức tạp."
+                  : "Creating intelligent AI-powered tools, crafting interactive 3D experiences, and solving complex technical challenges."}
+              </p>
+            </div>
+          </div>
+
           <div className="tech-stack mt-8 flex flex-wrap gap-2.5" role="list" aria-label="Technology stack">
             {PROFILE.techStack.map((tech) => (
               <motion.span

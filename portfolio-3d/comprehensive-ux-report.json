@@ -1,0 +1,267 @@
+{
+  "timestamp": "2026-12-04T08:15:02.124Z",
+  "sections": {
+    "hero": {
+      "name": "Hero Section",
+      "checks": [
+        {
+          "name": "3D Canvas Rendering",
+          "status": "✅",
+          "details": "Canvas is visible and rendering"
+        },
+        {
+          "name": "Hero Heading Present",
+          "status": "✅",
+          "details": "Heading: \"Hey! I'm Anh Khoi\""
+        },
+        {
+          "name": "CTA Buttons (Projects & Contact)",
+          "status": "✅",
+          "details": "Found 6 CTA buttons"
+        },
+        {
+          "name": "Profile Image",
+          "status": "⚠️",
+          "details": "Profile image may be hidden on this viewport"
+        },
+        {
+          "name": "Modern Design (Gradients/Effects)",
+          "status": "✅",
+          "details": "Modern gradients detected"
+        }
+      ],
+      "score": 80
+    },
+    "about": {
+      "name": "About Section",
+      "checks": [
+        {
+          "name": "Tech Stack Display",
+          "status": "✅",
+          "details": "Found 14 tech badges"
+        },
+        {
+          "name": "About Content Quality",
+          "status": "❌",
+          "details": "Content present (17 chars)"
+        },
+        {
+          "name": "Capability Showcase",
+          "status": "❌",
+          "details": "Found 0 capability cards/sections"
+        },
+        {
+          "name": "Animations/Transitions",
+          "status": "✅",
+          "details": "648 elements with animations"
+        }
+      ],
+      "score": 50
+    },
+    "projects": {
+      "name": "Projects Section",
+      "checks": [
+        {
+          "name": "Project Cards Display",
+          "status": "✅",
+          "details": "Found 5 project cards"
+        },
+        {
+          "name": "Project Visual Previews",
+          "status": "✅",
+          "details": "Found 12 project preview images"
+        },
+        {
+          "name": "Project Titles/Descriptions",
+          "status": "⚠️",
+          "details": "Found 1 project titles"
+        },
+        {
+          "name": "Project Action Links (GitHub/Live Demo)",
+          "status": "⚠️",
+          "details": "Found 3 project links"
+        },
+        {
+          "name": "Project Filtering/Categorization",
+          "status": "❌",
+          "details": "Found 0 filter/tab options"
+        }
+      ],
+      "score": 40
+    },
+    "contact": {
+      "name": "Contact Section",
+      "checks": [
+        {
+          "name": "Email Contact Option",
+          "status": "✅",
+          "details": "Email link visible"
+        },
+        {
+          "name": "Social Links",
+          "status": "✅",
+          "details": "Found 4 social links"
+        },
+        {
+          "name": "Clear Call-to-Action",
+          "status": "✅",
+          "details": "Found 4 contact CTAs"
+        }
+      ],
+      "score": 100
+    },
+    "uxMetrics": {
+      "name": "Overall UX Quality",
+      "checks": [
+        {
+          "name": "Page Load Performance",
+          "status": "✅",
+          "details": "Load time: 2626ms"
+        },
+        {
+          "name": "Mobile Responsiveness",
+          "status": "✅",
+          "details": "Mobile layout looks good"
+        },
+        {
+          "name": "Accessibility (A11y)",
+          "status": "✅",
+          "details": "0 accessibility issues found"
+        },
+        {
+          "name": "Text Content Visibility",
+          "status": "✅",
+          "details": "Found 246 text elements"
+        },
+        {
+          "name": "Interactive Element Feedback",
+          "status": "✅",
+          "details": "18 elements with pointer cursor"
+        }
+      ],
+      "score": 100
+    }
+  },
+  "improvements": [
+    {
+      "section": "Hero Section",
+      "achievement": "3D Canvas Rendering",
+      "details": "Canvas is visible and rendering"
+    },
+    {
+      "section": "Hero Section",
+      "achievement": "Hero Heading Present",
+      "details": "Heading: \"Hey! I'm Anh Khoi\""
+    },
+    {
+      "section": "Hero Section",
+      "achievement": "CTA Buttons (Projects & Contact)",
+      "details": "Found 6 CTA buttons"
+    },
+    {
+      "section": "Hero Section",
+      "achievement": "Modern Design (Gradients/Effects)",
+      "details": "Modern gradients detected"
+    },
+    {
+      "section": "About Section",
+      "achievement": "Tech Stack Display",
+      "details": "Found 14 tech badges"
+    },
+    {
+      "section": "About Section",
+      "achievement": "Animations/Transitions",
+      "details": "648 elements with animations"
+    },
+    {
+      "section": "Projects Section",
+      "achievement": "Project Cards Display",
+      "details": "Found 5 project cards"
+    },
+    {
+      "section": "Projects Section",
+      "achievement": "Project Visual Previews",
+      "details": "Found 12 project preview images"
+    },
+    {
+      "section": "Contact Section",
+      "achievement": "Email Contact Option",
+      "details": "Email link visible"
+    },
+    {
+      "section": "Contact Section",
+      "achievement": "Social Links",
+      "details": "Found 4 social links"
+    },
+    {
+      "section": "Contact Section",
+      "achievement": "Clear Call-to-Action",
+      "details": "Found 4 contact CTAs"
+    },
+    {
+      "section": "Overall UX Quality",
+      "achievement": "Page Load Performance",
+      "details": "Load time: 2626ms"
+    },
+    {
+      "section": "Overall UX Quality",
+      "achievement": "Mobile Responsiveness",
+      "details": "Mobile layout looks good"
+    },
+    {
+      "section": "Overall UX Quality",
+      "achievement": "Accessibility (A11y)",
+      "details": "0 accessibility issues found"
+    },
+    {
+      "section": "Overall UX Quality",
+      "achievement": "Text Content Visibility",
+      "details": "Found 246 text elements"
+    },
+    {
+      "section": "Overall UX Quality",
+      "achievement": "Interactive Element Feedback",
+      "details": "18 elements with pointer cursor"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "MEDIUM",
+      "section": "Hero Section",
+      "issue": "Profile Image",
+      "details": "Profile image may be hidden on this viewport"
+    },
+    {
+      "severity": "HIGH",
+      "section": "About Section",
+      "issue": "About Content Quality",
+      "details": "Content present (17 chars)"
+    },
+    {
+      "severity": "HIGH",
+      "section": "About Section",
+      "issue": "Capability Showcase",
+      "details": "Found 0 capability cards/sections"
+    },
+    {
+      "severity": "MEDIUM",
+      "section": "Projects Section",
+      "issue": "Project Titles/Descriptions",
+      "details": "Found 1 project titles"
+    },
+    {
+      "severity": "MEDIUM",
+      "section": "Projects Section",
+      "issue": "Project Action Links (GitHub/Live Demo)",
+      "details": "Found 3 project links"
+    },
+    {
+      "severity": "HIGH",
+      "section": "Projects Section",
+      "issue": "Project Filtering/Categorization",
+      "details": "Found 0 filter/tab options"
+    }
+  ],
+  "scores": {},
+  "overallScore": 74
+}
