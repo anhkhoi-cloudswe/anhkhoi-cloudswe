@@ -1,6 +1,6 @@
 <div align="center">
   
-<h1> Hey! I'm Anh Khoi</h1>  
+<h1> I'm Anh Khoi</h1>  
 
 [![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=28&duration=3000&pause=1000&color=0078D7&center=true&vCenter=true&width=600&lines=Backend+Software+Engineer;AWS+Intern+Alumnus;Automation+%26+Scraping+Specialist)](https://github.com/anhkhoi-cloudswe)
 
