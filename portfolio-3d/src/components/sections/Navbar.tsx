@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/profile";
 
@@ -9,116 +9,116 @@ interface NavbarProps {
   setLang: (lang: Lang) => void;
 }
 
+const SECTIONS = ["about", "experience", "projects", "contact"] as const;
+const LANGS: { code: Lang; name: string }[] = [
+  { code: "en", name: "English" },
+  { code: "vi", name: "Tiếng Việt" },
+];
+
 export default function Navbar({ lang, setLang }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const t = UI_COPY[lang].nav;
 
+  // Highlight whichever section crosses the upper-middle of the screen.
   useEffect(() => {
-    if (!mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen]);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const { id } = entry.target;
+          if (entry.isIntersecting) setActive(id);
+          else setActive((prev) => (prev === id ? null : prev));
+        }
+      },
+      { rootMargin: "-40% 0px -59% 0px" },
+    );
+    for (const id of SECTIONS) {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    }
+    return () => io.disconnect();
+  }, []);
 
-  const navLinks = [
-    { href: "#about", label: t.about },
-    { href: "#projects", label: t.projects },
-    { href: "#contact", label: t.contact },
-  ];
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  const link = (id: (typeof SECTIONS)[number], className: string) => (
+    <a
+      key={id}
+      href={`#${id}`}
+      onClick={() => setOpen(false)}
+      aria-current={active === id ? "location" : undefined}
+      className={`${className} transition-colors hover:text-yellow aria-[current]:text-yellow`}
+    >
+      {t[id]}
+    </a>
+  );
 
   return (
-    <header className="fixed top-4 left-1/2 z-50 w-[92%] max-w-5xl -translate-x-1/2">
-      <nav className="flex items-center justify-between gap-2 rounded-2xl border border-blue-200/80 bg-white/90 px-3 py-2.5 shadow-lg shadow-blue-900/5 backdrop-blur-xl sm:px-5 sm:py-3">
-        <a
-          href="#hero"
-          className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-extrabold tracking-wide text-blue-700 sm:gap-2 sm:text-sm sm:tracking-wider"
-        >
-          <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600 sm:h-2.5 sm:w-2.5" />
-          <span>{PROFILE.handle}</span>
+    <header
+      ref={headerRef}
+      className="fixed inset-x-3 top-3 z-50 mx-auto max-w-3xl rounded-2xl bg-ink text-white sm:inset-x-6 sm:top-4"
+    >
+      <nav className="flex h-14 items-center justify-between gap-1 pr-1.5 pl-3.5 sm:gap-3 sm:pl-5">
+        <a href="#hero" className="flex min-h-11 items-center text-[0.9375rem] font-bold whitespace-nowrap sm:text-base">
+          {PROFILE.handle}
         </a>
 
-        <div className="hidden items-center gap-7 text-sm font-semibold text-slate-700 sm:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="transition hover:text-blue-600"
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="hidden items-center text-[0.9375rem] font-medium md:flex">
+          {SECTIONS.map((id) => link(id, "flex min-h-11 items-center px-3"))}
         </div>
 
-        <div className="flex items-center gap-2">
-          {/* EN / VI Language Switcher */}
-          <div className="flex items-center rounded-xl border border-blue-200 bg-blue-50/70 p-1">
-            <button
-              type="button"
-              onClick={() => setLang("en")}
-              className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                lang === "en"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-600 hover:text-blue-700"
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang("vi")}
-              className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                lang === "vi"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-600 hover:text-blue-700"
-              }`}
-            >
-              VI
-            </button>
+        <div className="flex items-center sm:gap-1">
+          <div role="group" aria-label={t.language} className="flex text-sm font-bold">
+            {LANGS.map(({ code, name }) => (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                aria-label={name}
+                aria-pressed={lang === code}
+                onClick={() => setLang(code)}
+                className="size-11 rounded-xl text-white/80 transition-colors hover:text-white aria-pressed:bg-white aria-pressed:text-ink"
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
           </div>
-
-          {/* Mobile Menu Toggle */}
           <button
+            ref={toggleRef}
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
+            onClick={() => setOpen((prev) => !prev)}
+            aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={
-              lang === "vi"
-                ? mobileOpen
-                  ? "Đóng menu"
-                  : "Mở menu"
-                : mobileOpen
-                  ? "Close menu"
-                  : "Open menu"
-            }
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-blue-200 bg-blue-50/70 text-blue-700 transition hover:bg-blue-100 sm:hidden"
+            aria-label={open ? t.close : t.open}
+            className="grid size-11 place-items-center rounded-xl md:hidden"
           >
-            {mobileOpen ? (
-              <X className="h-4 w-4" />
-            ) : (
-              <Menu className="h-4 w-4" />
-            )}
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Dropdown Menu */}
-      <div
-        id="mobile-menu"
-        className={`${mobileOpen ? "flex" : "hidden"} mt-2 flex-col gap-1 rounded-2xl border border-blue-200/80 bg-white/95 p-3 shadow-xl shadow-blue-900/10 backdrop-blur-xl sm:hidden`}
-      >
-        {navLinks.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            onClick={() => setMobileOpen(false)}
-            className="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
-          >
-            {link.label}
-          </a>
-        ))}
+      <div id="mobile-menu" hidden={!open} className="px-2 pb-3 md:hidden">
+        {SECTIONS.map((id) =>
+          link(id, "flex min-h-13 items-center rounded-xl px-3 text-xl font-bold"),
+        )}
       </div>
     </header>
   );

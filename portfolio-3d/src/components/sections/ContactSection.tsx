@@ -1,76 +1,89 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Copy, ExternalLink, Mail } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/profile";
 
 export default function ContactSection({ lang }: { lang: Lang }) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const t = UI_COPY[lang].contact;
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(PROFILE.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus("idle"), 2600);
   };
 
-  return (
-    <footer
-      id="contact"
-      className="border-t-4 border-blue-700 bg-white py-20 text-slate-900"
-    >
-      <div className="mx-auto max-w-4xl px-6 text-center">
-        <h2 className="text-3xl font-black tracking-tight text-blue-700 sm:text-4xl">
-          {t.title}
-        </h2>
-        <p className="mt-3 text-sm text-slate-600 sm:text-base">{t.subtitle}</p>
+  const [user, host] = PROFILE.email.split("@");
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+  return (
+    <footer id="contact" className="contact">
+      <div className="wrap contact-inner">
+        <h2 className="display reveal contact-title">{t.title}</h2>
+        <p className="contact-line mt-[2.5svh] text-lg sm:text-xl">{t.subtitle}</p>
+
+        <div className="mt-[3.5svh] flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-600"
+            className="py-1.5 text-[clamp(1.25rem,3.6vw,2.5rem)] font-bold tracking-[-0.02em] text-yellow underline decoration-2 underline-offset-8 transition-colors hover:text-white"
           >
-            <Mail className="h-4 w-4" />
-            <span>{PROFILE.email}</span>
+            {user}
+            <wbr />@{host}
           </a>
-
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-2 rounded-xl border-2 border-blue-700 bg-white px-5 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50"
-          >
-            {copied ? (
-              <>
-                <Check className="h-4 w-4 text-emerald-600" />
-                <span className="text-emerald-600">{t.copied}</span>
-              </>
+          <button type="button" onClick={copy} className="btn btn-outline">
+            {status === "copied" ? (
+              <Check className="size-4" aria-hidden="true" />
             ) : (
-              <>
-                <Copy className="h-4 w-4" />
-                <span>{t.copyEmail}</span>
-              </>
+              <Copy className="size-4" aria-hidden="true" />
             )}
+            {status === "copied" ? t.copied : t.copyEmail}
           </button>
+          <p role="status" className={status === "failed" ? "" : "sr-only"}>
+            {status === "copied" ? t.copied : status === "failed" ? t.copyFailed : ""}
+          </p>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <ul className="mt-[3.5svh] flex flex-wrap gap-x-5 sm:gap-x-7">
           {PROFILE.socials.map((s) => (
-            <a
-              key={s.name}
-              href={s.url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/60 px-4 py-2 text-xs font-bold text-blue-800 transition hover:border-blue-600 hover:bg-blue-100"
-            >
-              <span>{s.name}</span>
-              <ExternalLink className="h-3 w-3" />
-            </a>
+            <li key={s.name}>
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-semibold whitespace-nowrap sm:text-lg transition-colors hover:text-yellow"
+              >
+                {s.name}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-5 transition-transform max-sm:hidden group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+                <span className="sr-only">({t.newTab})</span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <p className="mt-12 text-xs font-medium text-slate-500">
-          © 2026 {PROFILE.name} ({PROFILE.handle}). Built with Next.js & Three.js.
-        </p>
+        <div className="mt-auto pt-[4svh]">
+          <blockquote className="contact-line font-medium sm:text-lg">{PROFILE.quote[lang]}</blockquote>
+          <div className="mt-[2svh] flex flex-wrap items-center justify-between gap-x-4 border-t border-white/35 pt-2 text-sm sm:text-[0.9375rem]">
+            <p>
+              © 2026 {PROFILE.name}
+              <span className="max-sm:hidden">. {PROFILE.location}</span>
+            </p>
+            <a href="#hero" className="flex min-h-11 items-center gap-2 font-semibold hover:text-yellow">
+              {t.top}
+              <ArrowUp className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );

@@ -10,14 +10,19 @@ export interface ProjectItem {
   highlights: Record<Lang, string[]>;
   liveUrl?: string;
   githubUrl: string;
-  accentColor: string;
+  /** Panel colour from the project's artwork; `tint` is its pale version for the page behind. */
+  panel: { bg: string; ink: "light" | "dark"; tint: string };
+  /** Index into `images` used on the card. */
+  cover?: number;
+  /** Which edge to keep when the card crops a very wide screenshot. */
+  coverEdge?: "left" | "right";
   images?: string[];
 }
 
 export const PROFILE = {
   name: "Nguyen Hoang Anh Khoi",
   handle: "anhkhoi-cloudswe",
-  avatar: "/images/aws-avatar.png",
+  avatar: "/images/portrait-cutout.webp",
   email: "ahkhoinguyen169@gmail.com",
   location: "Ho Chi Minh City, Vietnam",
   university: "FPT University",
@@ -38,8 +43,8 @@ export const PROFILE = {
     ],
   },
   about: {
-    en: "I am a final-year Software Engineering student at FPT University, passionate about building scalable cloud-native backends, full-stack web platforms, AI-powered tools, and interactive 3D/game experiences.",
-    vi: "Mình là sinh viên năm cuối ngành Kỹ thuật Phần mềm tại Đại học FPT, đam mê xây dựng hệ thống Backend Cloud-Native có khả năng mở rộng, nền tảng web Full-Stack, công cụ AI và trải nghiệm 3D/Game tương tác.",
+    en: "Final-year Software Engineering student at FPT University. I build cloud-native backends, full-stack platforms, AI tools and 3D games.",
+    vi: "Sinh viên năm cuối Kỹ thuật Phần mềm tại Đại học FPT. Mình xây dựng backend cloud-native, nền tảng full-stack, công cụ AI và game 3D.",
   },
   socials: [
     {
@@ -59,20 +64,44 @@ export const PROFILE = {
       url: "https://anhkhoi-cloudswe.github.io/ANHKHOI-WORKSHOP-FCJ/",
     },
   ],
-  techStack: [
-    { name: "Go", color: "#00ADD8" },
-    { name: "TypeScript", color: "#3178C6" },
-    { name: "Next.js", color: "#FFFFFF" },
-    { name: "Tailwind CSS", color: "#06B6D4" },
-    { name: "React", color: "#61DAFB" },
-    { name: "Three.js", color: "#049EF4" },
-    { name: "Python", color: "#3776AB" },
-    { name: "FastAPI", color: "#009688" },
-    { name: "AWS", color: "#FF9900" },
-    { name: "Docker", color: "#2496ED" },
-    { name: "PostgreSQL", color: "#4169E1" },
-    { name: "Unity / C#", color: "#A855F7" },
-    { name: "Prisma", color: "#2D3748" },
+  /** Top to bottom: what people see, down to what it runs on. */
+  layers: [
+    {
+      id: "interface",
+      title: { en: "Interactive 3D & UI/UX", vi: "3D Tương tác & UI/UX" },
+      desc: {
+        en: "Three.js, WebGL, Framer Motion & high-craft responsive interfaces.",
+        vi: "Three.js, WebGL, Framer Motion & giao diện web mượt mà, tinh tế.",
+      },
+      tech: ["React", "Next.js", "Tailwind CSS", "Three.js", "Unity / C#"],
+    },
+    {
+      id: "services",
+      title: { en: "Full-Stack Engineering", vi: "Kỹ thuật Full-Stack" },
+      desc: {
+        en: "Next.js, TypeScript, React, Node.js, Python & clean REST/GraphQL APIs.",
+        vi: "Next.js, TypeScript, React, Node.js, Python & thiết kế API tối ưu.",
+      },
+      tech: ["Go", "TypeScript", "Prisma", "PostgreSQL"],
+    },
+    {
+      id: "ai",
+      title: { en: "AI & Automation", vi: "AI & Tự động hóa" },
+      desc: {
+        en: "LLM workflows, n8n/agent orchestration & intelligent developer tools.",
+        vi: "Quy trình LLM, tích hợp AI agent & công cụ tự động hóa thông minh.",
+      },
+      tech: ["Python", "FastAPI"],
+    },
+    {
+      id: "cloud",
+      title: { en: "Cloud-Native & DevOps", vi: "Cloud-Native & DevOps" },
+      desc: {
+        en: "AWS, Docker, Kubernetes, CI/CD pipelines & resilient microservices.",
+        vi: "AWS, Docker, Kubernetes, CI/CD pipelines & kiến trúc microservices.",
+      },
+      tech: ["AWS", "Docker"],
+    },
   ],
   experience: [
     {
@@ -82,6 +111,8 @@ export const PROFILE = {
         vi: "Thực tập sinh Kỹ sư Đám mây (Cloud Engineer)",
       },
       period: "Jan 2026 – Apr 2026",
+      start: "2026-01",
+      end: "2026-04",
       highlights: {
         en: [
           "Deployed and monitored serverless cloud infrastructures across production environments.",
@@ -102,6 +133,8 @@ export const PROFILE = {
         vi: "Cử nhân Kỹ thuật Phần mềm (Học bổng Khuyến khích)",
       },
       period: "Sep 2023 – Apr 2027",
+      start: "2023-09",
+      end: "2027-04",
       highlights: {
         en: [
           "Focus on Data Structures & Algorithms, Operating Systems, Database Systems, and OOP.",
@@ -144,7 +177,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     liveUrl: "https://fpt-event.vercel.app",
     githubUrl: "https://github.com/anhkhoi-cloudswe/fpt-event-management-system",
-    accentColor: "#FF9900",
+    panel: { bg: "#0b1a7a", ink: "light", tint: "#c3d1ff" },
+    cover: 2,
     images: [
       "/images/projects/fems-1.png",
       "/images/projects/fems-2.png",
@@ -178,7 +212,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     liveUrl: "https://anhkhoi-cloudswe.itch.io/bo-bia-agent",
     githubUrl: "https://github.com/anhkhoi-cloudswe/Mat_Danh_Bo_Bia",
-    accentColor: "#A855F7",
+    panel: { bg: "#b3140c", ink: "light", tint: "#ffcdc6" },
+    cover: 0,
     images: [
       "/images/projects/bo-bia-1.png",
       "/images/projects/bo-bia-2.png",
@@ -220,7 +255,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     liveUrl: "https://famlykin.io.vn",
     githubUrl: "https://github.com/anhkhoi-cloudswe/famlykin",
-    accentColor: "#10B981",
+    panel: { bg: "#0d4f22", ink: "light", tint: "#c0e6c9" },
+    cover: 0,
     images: [
       "/images/projects/famlykin-1.png",
       "/images/projects/famlykin-2.png",
@@ -260,7 +296,9 @@ export const PROJECTS: ProjectItem[] = [
     },
     liveUrl: "https://anhkhoi-cloudswe.github.io/MarkItDown.UI/",
     githubUrl: "https://github.com/anhkhoi-cloudswe/MarkItDown.UI",
-    accentColor: "#F59E0B",
+    panel: { bg: "#ffd91a", ink: "dark", tint: "#fff2ad" },
+    cover: 0,
+    coverEdge: "left",
     images: [
       "/images/projects/markitdown-1.png",
     ],
@@ -296,7 +334,9 @@ export const PROJECTS: ProjectItem[] = [
     },
     liveUrl: "https://coursera-helper.vercel.app",
     githubUrl: "https://github.com/anhkhoi-cloudswe/coursera-helper",
-    accentColor: "#38BDF8",
+    panel: { bg: "#4a3fd1", ink: "light", tint: "#d6d1ff" },
+    cover: 1,
+    coverEdge: "right",
     images: [
       "/images/projects/coursera-1.png",
       "/images/projects/coursera-2.png",
@@ -307,71 +347,105 @@ export const PROJECTS: ProjectItem[] = [
 
 export const UI_COPY = {
   en: {
+    skip: "Skip to content",
     nav: {
       about: "About",
+      experience: "Experience",
       projects: "Projects",
       contact: "Contact",
+      open: "Open menu",
+      close: "Close menu",
+      language: "Language",
     },
     hero: {
       greeting: "Hey! I'm",
-      ctaProjects: "Explore Projects",
-      ctaContact: "Get In Touch",
-      scrollHint: "Drag 3D Core • Scroll to Explore",
+      name: ["Anh", "Khoi"],
+      lead: "I build scalable cloud-native backends, full-stack web platforms and AI-powered tools.",
+      ctaProjects: "Explore projects",
+      ctaContact: "Get in touch",
+      facts: ["Former AWS Intern", "FPT University", "Ho Chi Minh City"],
+      status: "Open to work",
+      hint: "Click the grid to send a request",
+      ticker: ["Software Engineer", "AWS Cloud", "Backend", "Full-Stack", "AI Tools", "Game Dev"],
     },
-    about: {
-      title: "About Me",
-      subtitle: "Cloud-Native • Full-Stack • 3D & Automation",
-      stackTitle: "Interactive 3D Tech Orbit",
-    },
+    about: { title: "About me", stackTitle: "The stack, layer by layer" },
+    experience: { title: "Experience & education" },
     projects: {
-      title: "Featured Projects",
+      title: "Featured projects",
       subtitle: "Selected works across Cloud, Full-Stack, AI & Game Dev",
+      filter: "Filter projects",
       all: "All",
       fullstack: "Full-Stack",
       ai: "AI & Tools",
       game: "Game Dev",
-      liveDemo: "Live Demo",
-      sourceCode: "GitHub",
+      liveDemo: "Live demo",
+      caseStudy: "Read case study",
+      highlights: "Key highlights",
+      stack: "Tech stack",
+      close: "Close case study",
+      prev: "Previous image",
+      next: "Next image",
+      screen: "screen",
     },
     contact: {
-      title: "Let's Build Something",
+      title: "Let's build something",
       subtitle: "Open for Software Engineering roles, Cloud/Backend projects & Freelance",
-      copyEmail: "Copy Email",
+      copyEmail: "Copy email",
       copied: "Copied!",
+      copyFailed: "Couldn't copy, select the address instead",
+      newTab: "opens in a new tab",
+      top: "Back to top",
     },
   },
   vi: {
+    skip: "Đến nội dung chính",
     nav: {
       about: "Giới thiệu",
+      experience: "Kinh nghiệm",
       projects: "Dự án",
       contact: "Liên hệ",
+      open: "Mở menu",
+      close: "Đóng menu",
+      language: "Ngôn ngữ",
     },
     hero: {
       greeting: "Xin chào! Mình là",
-      ctaProjects: "Khám phá Dự án",
+      name: ["Anh", "Khôi"],
+      lead: "Mình xây dựng backend cloud-native có khả năng mở rộng, nền tảng web full-stack và công cụ AI.",
+      ctaProjects: "Khám phá dự án",
       ctaContact: "Liên hệ ngay",
-      scrollHint: "Kéo xoay mô hình 3D • Cuộn để khám phá",
+      facts: ["Cựu Thực tập sinh AWS", "Đại học FPT", "TP. Hồ Chí Minh"],
+      status: "Sẵn sàng nhận việc",
+      hint: "Nhấn vào nền để gửi một request",
+      ticker: ["Kỹ sư Phần mềm", "AWS Cloud", "Backend", "Full-Stack", "Công cụ AI", "Game Dev"],
     },
-    about: {
-      title: "Về Bản Thân",
-      subtitle: "Cloud-Native • Full-Stack • 3D & Tự động hóa",
-      stackTitle: "Hệ sinh thái Công nghệ 3D",
-    },
+    about: { title: "Về bản thân", stackTitle: "Tech stack theo từng tầng" },
+    experience: { title: "Kinh nghiệm & học vấn" },
     projects: {
-      title: "Dự Án Nổi Bật",
+      title: "Dự án nổi bật",
       subtitle: "Các sản phẩm tiêu biểu về Cloud, Full-Stack, AI & Game",
+      filter: "Lọc dự án",
       all: "Tất cả",
       fullstack: "Full-Stack",
       ai: "AI & Công cụ",
       game: "Game Dev",
-      liveDemo: "Xem Demo",
-      sourceCode: "Mã nguồn",
+      liveDemo: "Xem demo",
+      caseStudy: "Xem câu chuyện dự án",
+      highlights: "Điểm nhấn",
+      stack: "Công nghệ sử dụng",
+      close: "Đóng",
+      prev: "Ảnh trước",
+      next: "Ảnh sau",
+      screen: "ảnh",
     },
     contact: {
-      title: "Cùng Tạo Ra Điều Tuyệt Vời",
+      title: "Cùng tạo ra điều tuyệt vời",
       subtitle: "Sẵn sàng cho các vị trí Software Engineer, Cloud/Backend & Freelance",
-      copyEmail: "Sao chép Email",
+      copyEmail: "Sao chép email",
       copied: "Đã chép!",
+      copyFailed: "Không chép được, bạn hãy bôi đen địa chỉ email",
+      newTab: "mở trong tab mới",
+      top: "Lên đầu trang",
     },
   },
-} as const;
+};

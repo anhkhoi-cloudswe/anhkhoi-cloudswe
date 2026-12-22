@@ -1,429 +1,256 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Float, Line, RoundedBox } from "@react-three/drei";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
-const DESKTOP_TOP_LINK = [
-  new THREE.Vector3(-3.85, 1.55, -0.8),
-  new THREE.Vector3(-2.2, 2.45, -0.8),
-  new THREE.Vector3(0, 2.65, -0.8),
-  new THREE.Vector3(2.2, 2.35, -0.8),
-  new THREE.Vector3(3.85, 1.45, -0.8),
-];
+/**
+ * A field of server blocks. Heights, ripples and the yellow "requests" running
+ * along the rows are all computed in the vertex shader, so the whole scene is
+ * one draw call and the CPU only updates a few uniforms per frame.
+ */
 
-const DESKTOP_BOTTOM_LINK = [
-  new THREE.Vector3(-3.8, -1.6, -0.8),
-  new THREE.Vector3(-1.8, -2.35, -0.8),
-  new THREE.Vector3(0.5, -2.5, -0.8),
-  new THREE.Vector3(2.5, -2.1, -0.8),
-  new THREE.Vector3(3.8, -1.55, -0.8),
-];
+export interface Ping {
+  x: number;
+  y: number;
+}
 
-const MOBILE_TOP_LINK = [
-  new THREE.Vector3(-1.35, 3.2, -0.8),
-  new THREE.Vector3(-0.45, 3.65, -0.8),
-  new THREE.Vector3(0.45, 3.55, -0.8),
-  new THREE.Vector3(1.35, 3.15, -0.8),
-];
+const COLS = 64;
+const ROWS = 40;
+const MAX_RIPPLES = 6;
 
-const MOBILE_BOTTOM_LINK = [
-  new THREE.Vector3(-1.25, -3.1, -0.8),
-  new THREE.Vector3(-0.4, -3.55, -0.8),
-  new THREE.Vector3(0.55, -3.5, -0.8),
-  new THREE.Vector3(1.3, -3.05, -0.8),
-];
+const vertexShader = /* glsl */ `
+  attribute vec2 aCell;
+  uniform float uTime;
+  uniform float uHover;
+  uniform vec2 uPointer;
+  uniform vec3 uRipples[${MAX_RIPPLES}];
+  varying float vHeight;
+  varying float vLit;
+  varying float vGlow;
+  varying float vDepth;
+  varying vec3 vNormal2;
 
-function ParticleField() {
-  const pointsRef = useRef<THREE.Points>(null);
-  const { size } = useThree();
-  const mobile = size.width < 640;
+  float hash(float n) { return fract(sin(n * 91.345) * 47453.5453); }
 
-  const particleCount = mobile ? 80 : 150;
-  const positions = useMemo(() => {
-    const pos = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 10 - 5;
-    }
-    return pos;
-  }, [particleCount]);
+  void main() {
+    float wave = sin(aCell.x * 0.32 + uTime * 0.5) * cos(aCell.y * 0.28 - uTime * 0.38);
+    float h = 0.9 + wave * 0.45 + hash(aCell.x * 7.0 + aCell.y * 113.0) * 0.55;
+    float lit = 0.0;
+    float glow = 0.0;
 
-  useFrame(({ clock }) => {
-    if (pointsRef.current) {
-      pointsRef.current.rotation.y = clock.elapsedTime * 0.02;
-      const positions = pointsRef.current.geometry.attributes.position.array as Float32Array;
-      for (let i = 0; i < particleCount; i++) {
-        positions[i * 3 + 1] += Math.sin(clock.elapsedTime + i) * 0.002;
+    float dp = distance(aCell, uPointer);
+    h += exp(-dp * dp / 12.0) * 1.7 * uHover;
+
+    for (int i = 0; i < ${MAX_RIPPLES}; i++) {
+      float age = uTime - uRipples[i].z;
+      if (age > 0.0 && age < 5.0) {
+        float front = distance(aCell, uRipples[i].xy) - age * 10.0;
+        float ring = exp(-front * front / 2.6) * exp(-age * 0.85);
+        h += ring * 2.6;
+        // Only some blocks answer in yellow, so the white name stays readable.
+        lit += ring * 1.25 * step(0.8, hash(aCell.x * 3.7 + aCell.y * 17.3));
+        glow += ring;
       }
-      pointsRef.current.geometry.attributes.position.needsUpdate = true;
     }
-  });
 
-  return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={particleCount}
-          array={positions}
-          itemSize={3}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        size={mobile ? 0.03 : 0.05}
-        color="#60a5fa"
-        transparent
-        opacity={0.4}
-        sizeAttenuation
-      />
-    </points>
-  );
-}
-
-function DataLink({
-  points,
-  offset,
-}: {
-  points: THREE.Vector3[];
-  offset: number;
-}) {
-  const pulseRef = useRef<THREE.Mesh>(null);
-  const curve = useMemo(
-    () => new THREE.CatmullRomCurve3(points),
-    [points]
-  );
-  const linePoints = useMemo(() => curve.getPoints(48), [curve]);
-
-  useFrame(({ clock }) => {
-    if (pulseRef.current) {
-      const progress = (clock.elapsedTime * 0.075 + offset) % 1;
-      pulseRef.current.position.copy(curve.getPointAt(progress));
+    // Requests travelling along roughly one row in five.
+    float row = hash(aCell.y + 3.0);
+    if (row > 0.8 && aCell.y < -5.0) {
+      float head = fract(uTime * (0.035 + row * 0.03) + row * 7.0) * ${COLS.toFixed(1)} - ${(COLS / 2).toFixed(1)};
+      float behind = head - aCell.x;
+      if (behind > -0.5 && behind < 6.0) lit += (1.0 - max(behind, 0.0) / 6.0) * 0.95;
     }
-  });
 
-  return (
-    <>
-      <Line
-        points={linePoints}
-        color="#60a5fa"
-        lineWidth={1.2}
-        transparent
-        opacity={0.55}
-      />
-      <mesh ref={pulseRef}>
-        <sphereGeometry args={[0.065, 16, 16]} />
-        <meshBasicMaterial color="#facc15" />
-      </mesh>
-    </>
-  );
-}
+    vec3 p = vec3(position.x * 0.86, position.y * h, position.z * 0.86);
+    p.xz += aCell;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    vHeight = h;
+    // Nothing lights up in the foreground, where the small text sits.
+    vLit = clamp(lit, 0.0, 1.0) * (1.0 - smoothstep(-1.0, 2.0, aCell.y));
+    vGlow = clamp(glow, 0.0, 1.0);
+    vDepth = -mv.z;
+    vNormal2 = normal;
+    gl_Position = projectionMatrix * mv;
+  }
+`;
 
-function CodeWindow({
-  position,
-  rotation,
-  scale = 1,
+const fragmentShader = /* glsl */ `
+  varying float vHeight;
+  varying float vLit;
+  varying float vGlow;
+  varying float vDepth;
+  varying vec3 vNormal2;
+
+  // sRGB values, written straight out so they match the CSS cobalt exactly.
+  const vec3 GROUND = vec3(0.078, 0.278, 0.902);
+  const vec3 TOP_LOW = vec3(0.086, 0.300, 0.925);
+  const vec3 TOP_HIGH = vec3(0.180, 0.405, 0.985);
+  const vec3 SIDE_Z = vec3(0.058, 0.225, 0.780);
+  const vec3 SIDE_X = vec3(0.046, 0.185, 0.670);
+  const vec3 REQUEST = vec3(1.0, 0.840, 0.080);
+
+  void main() {
+    vec3 color = mix(TOP_LOW, TOP_HIGH, smoothstep(0.6, 3.2, vHeight));
+    if (vNormal2.y < 0.5) color = abs(vNormal2.x) > 0.5 ? SIDE_X : SIDE_Z;
+    color = mix(color, TOP_HIGH, vGlow * 0.45);
+    vec3 request = vNormal2.y > 0.5 ? REQUEST : REQUEST * 0.72;
+    color = mix(color, GROUND, smoothstep(17.0, 36.0, vDepth));
+    // Narrow blend: a wide cobalt-to-yellow mix would pass through grey.
+    color = mix(color, request, smoothstep(0.34, 0.5, vLit) * (1.0 - smoothstep(26.0, 40.0, vDepth)));
+    gl_FragColor = vec4(color, 1.0);
+  }
+`;
+
+function Field({
+  pings,
+  animate,
 }: {
-  position: [number, number, number];
-  rotation: [number, number, number];
-  scale?: number;
+  pings: RefObject<Ping[]>;
+  animate: boolean;
 }) {
-  const groupRef = useRef<THREE.Group>(null);
+  const materialRef = useRef<THREE.ShaderMaterial>(null);
+  const meshRef = useRef<THREE.InstancedMesh>(null);
+  const pointer = useRef<Ping | null>(null);
+  const next = useRef(0);
+  const lastAuto = useRef(-4);
 
-  useFrame((_, delta) => {
-    if (groupRef.current) groupRef.current.rotation.y += delta * 0.08;
-  });
-
-  const codeLines = [
-    { x: -0.82, y: 0.23, width: 0.8, color: "#38bdf8" },
-    { x: -0.66, y: 0.02, width: 1.15, color: "#93c5fd" },
-    { x: -0.66, y: -0.2, width: 0.95, color: "#facc15" },
-    { x: -0.5, y: -0.42, width: 0.72, color: "#34d399" },
-  ];
-
-  return (
-    <Float speed={1.1} rotationIntensity={0.12} floatIntensity={0.22}>
-      <group ref={groupRef} position={position} rotation={rotation} scale={scale}>
-        <RoundedBox args={[2.35, 1.48, 0.16]} radius={0.14} smoothness={4}>
-          <meshStandardMaterial
-            color="#172554"
-            roughness={0.3}
-            metalness={0.25}
-          />
-        </RoundedBox>
-        <mesh position={[0, 0, 0.085]}>
-          <planeGeometry args={[2.2, 1.33]} />
-          <meshBasicMaterial color="#0f172a" />
-        </mesh>
-        <mesh position={[0, 0.53, 0.1]}>
-          <planeGeometry args={[2.2, 0.25]} />
-          <meshBasicMaterial color="#1e3a8a" />
-        </mesh>
-        {["#facc15", "#fb7185", "#34d399"].map((color, index) => (
-          <mesh
-            key={color}
-            position={[-0.91 + index * 0.15, 0.53, 0.12]}
-          >
-            <sphereGeometry args={[0.035, 12, 12]} />
-            <meshBasicMaterial color={color} />
-          </mesh>
-        ))}
-        {codeLines.map((line, index) => (
-          <mesh
-            key={index}
-            position={[line.x + line.width / 2, line.y, 0.105]}
-          >
-            <boxGeometry args={[line.width, 0.045, 0.015]} />
-            <meshBasicMaterial color={line.color} />
-          </mesh>
-        ))}
-      </group>
-    </Float>
-  );
-}
-
-function CloudCore({
-  position,
-  scale = 1,
-}: {
-  position: [number, number, number];
-  scale?: number;
-}) {
-  const groupRef = useRef<THREE.Group>(null);
-
-  useFrame((_, delta) => {
-    if (groupRef.current) groupRef.current.rotation.y += delta * 0.14;
-  });
-
-  return (
-    <Float speed={1.4} rotationIntensity={0.08} floatIntensity={0.18}>
-      <group ref={groupRef} position={position} scale={scale}>
-        <mesh position={[-0.28, 0.02, 0]}>
-          <sphereGeometry args={[0.38, 24, 24]} />
-          <meshStandardMaterial
-            color="#2563eb"
-            emissive="#1d4ed8"
-            emissiveIntensity={0.35}
-            roughness={0.24}
-            metalness={0.2}
-          />
-        </mesh>
-        <mesh position={[0.1, 0.18, 0.02]}>
-          <sphereGeometry args={[0.48, 24, 24]} />
-          <meshStandardMaterial
-            color="#38bdf8"
-            emissive="#0284c7"
-            emissiveIntensity={0.25}
-            roughness={0.25}
-            metalness={0.18}
-          />
-        </mesh>
-        <RoundedBox
-          args={[1.1, 0.42, 0.58]}
-          radius={0.18}
-          smoothness={4}
-          position={[0, -0.16, 0]}
-        >
-          <meshStandardMaterial
-            color="#1d4ed8"
-            emissive="#1e40af"
-            emissiveIntensity={0.3}
-            roughness={0.22}
-            metalness={0.2}
-          />
-        </RoundedBox>
-        <mesh position={[0.74, -0.18, 0.05]}>
-          <sphereGeometry args={[0.13, 16, 16]} />
-          <meshStandardMaterial
-            color="#facc15"
-            emissive="#f59e0b"
-            emissiveIntensity={0.4}
-          />
-        </mesh>
-        <mesh rotation={[Math.PI / 2.7, 0.2, 0]}>
-          <torusGeometry args={[1.03, 0.025, 12, 64]} />
-          <meshStandardMaterial
-            color="#facc15"
-            emissive="#facc15"
-            emissiveIntensity={0.45}
-          />
-        </mesh>
-      </group>
-    </Float>
-  );
-}
-
-function DatabaseStack({
-  position,
-  scale = 1,
-}: {
-  position: [number, number, number];
-  scale?: number;
-}) {
-  const groupRef = useRef<THREE.Group>(null);
-
-  useFrame((_, delta) => {
-    if (groupRef.current) groupRef.current.rotation.y -= delta * 0.11;
-  });
-
-  return (
-    <Float speed={1.2} rotationIntensity={0.1} floatIntensity={0.2}>
-      <group ref={groupRef} position={position} scale={scale}>
-        <mesh>
-          <cylinderGeometry args={[0.48, 0.48, 0.92, 32]} />
-          <meshStandardMaterial
-            color="#1e40af"
-            roughness={0.3}
-            metalness={0.35}
-          />
-        </mesh>
-        {[-0.35, 0, 0.35].map((y, index) => (
-          <group key={y} position={[0, y, 0]}>
-            <mesh>
-              <cylinderGeometry args={[0.5, 0.5, 0.075, 32]} />
-              <meshStandardMaterial
-                color={index === 1 ? "#38bdf8" : "#93c5fd"}
-                emissive={index === 1 ? "#0284c7" : "#1d4ed8"}
-                emissiveIntensity={0.2}
-                roughness={0.24}
-                metalness={0.3}
-              />
-            </mesh>
-          </group>
-        ))}
-        <mesh position={[0.2, 0.04, 0.43]}>
-          <sphereGeometry args={[0.055, 12, 12]} />
-          <meshBasicMaterial color="#facc15" />
-        </mesh>
-      </group>
-    </Float>
-  );
-}
-
-function ServerStack({
-  position,
-  scale = 1,
-}: {
-  position: [number, number, number];
-  scale?: number;
-}) {
-  const groupRef = useRef<THREE.Group>(null);
-
-  useFrame((_, delta) => {
-    if (groupRef.current) groupRef.current.rotation.y += delta * 0.1;
-  });
-
-  return (
-    <Float speed={1.3} rotationIntensity={0.12} floatIntensity={0.24}>
-      <group ref={groupRef} position={position} scale={scale}>
-        {[0, 1, 2].map((index) => (
-          <group key={index} position={[0, (index - 1) * 0.42, 0]}>
-            <RoundedBox
-              args={[0.95, 0.34, 0.65]}
-              radius={0.08}
-              smoothness={3}
-            >
-              <meshStandardMaterial
-                color={index === 1 ? "#2563eb" : "#334155"}
-                roughness={0.28}
-                metalness={0.32}
-              />
-            </RoundedBox>
-            <mesh position={[-0.23, 0, 0.34]}>
-              <boxGeometry args={[0.24, 0.035, 0.02]} />
-              <meshBasicMaterial color="#38bdf8" />
-            </mesh>
-            <mesh position={[0.27, 0, 0.34]}>
-              <sphereGeometry args={[0.04, 12, 12]} />
-              <meshBasicMaterial color="#facc15" />
-            </mesh>
-          </group>
-        ))}
-      </group>
-    </Float>
-  );
-}
-
-function Artwork() {
-  const { size } = useThree();
-  const mobile = size.width < 640;
-
-  return (
-    <>
-      <ParticleField />
-      <DataLink points={mobile ? MOBILE_TOP_LINK : DESKTOP_TOP_LINK} offset={0} />
-      <DataLink
-        points={mobile ? MOBILE_BOTTOM_LINK : DESKTOP_BOTTOM_LINK}
-        offset={0.5}
-      />
-      {mobile ? (
-        <>
-          <CodeWindow
-            position={[-1.2, 3.15, -0.4]}
-            rotation={[0.04, 0.2, -0.12]}
-            scale={0.42}
-          />
-          <CloudCore position={[0.72, 3.5, -0.7]} scale={0.52} />
-          <ServerStack
-            position={[-0.95, -3.22, -0.5]}
-            scale={0.48}
-          />
-          <DatabaseStack position={[1.05, -3.2, -0.8]} scale={0.48} />
-        </>
-      ) : (
-        <>
-          <CodeWindow
-            position={[-4.55, 1.65, -0.35]}
-            rotation={[0.08, 0.28, -0.12]}
-            scale={0.78}
-          />
-          <CloudCore position={[0, 2.65, -0.7]} scale={0.76} />
-          <DatabaseStack position={[4.45, 1.55, -0.5]} scale={0.82} />
-          <ServerStack
-            position={[-4.35, -2.15, -0.45]}
-            scale={0.66}
-          />
-          <CodeWindow
-            position={[4.4, -2.25, -0.6]}
-            rotation={[-0.12, -0.25, 0.1]}
-            scale={0.58}
-          />
-        </>
-      )}
-    </>
-  );
-}
-
-export default function HeroScene() {
-  const [reducedMotion, setReducedMotion] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+  const { geometry, uniforms, tools } = useMemo(() => {
+    const geometry = new THREE.BoxGeometry(1, 1, 1);
+    geometry.translate(0, 0.5, 0);
+    const cells = new Float32Array(COLS * ROWS * 2);
+    for (let i = 0; i < COLS * ROWS; i++) {
+      cells[i * 2] = (i % COLS) - COLS / 2;
+      cells[i * 2 + 1] = Math.floor(i / COLS) - ROWS + 13;
+    }
+    geometry.setAttribute("aCell", new THREE.InstancedBufferAttribute(cells, 2));
+    return {
+      geometry,
+      uniforms: {
+        uTime: { value: 0 },
+        uHover: { value: 0 },
+        uPointer: { value: new THREE.Vector2(0, 0) },
+        uRipples: {
+          value: Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector3(0, 0, -99)),
+        },
+      },
+      tools: {
+        ray: new THREE.Raycaster(),
+        plane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -1),
+        ndc: new THREE.Vector2(),
+        hit: new THREE.Vector3(),
+      },
+    };
   }, []);
 
+  useEffect(() => () => geometry.dispose(), [geometry]);
+
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") pointer.current = { x: e.clientX, y: e.clientY };
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  useFrame((state, delta) => {
+    const u = materialRef.current?.uniforms;
+    if (!u) return;
+    if (!animate) return;
+    const dt = Math.min(delta, 0.05);
+    u.uTime.value += dt;
+    const now = u.uTime.value as number;
+
+    const rect = state.gl.domElement.getBoundingClientRect();
+    const project = (p: Ping) => {
+      tools.ndc.set(
+        ((p.x - rect.left) / rect.width) * 2 - 1,
+        -((p.y - rect.top) / rect.height) * 2 + 1,
+      );
+      tools.ray.setFromCamera(tools.ndc, state.camera);
+      return tools.ray.ray.intersectPlane(tools.plane, tools.hit);
+    };
+    const ripple = (x: number, z: number) => {
+      (u.uRipples.value as THREE.Vector3[])[next.current].set(x, z, now);
+      next.current = (next.current + 1) % MAX_RIPPLES;
+    };
+
+    if (pointer.current && project(pointer.current)) {
+      const k = 1 - Math.exp(-dt * 7);
+      const target = u.uPointer.value as THREE.Vector2;
+      target.x += (tools.hit.x - target.x) * k;
+      target.y += (tools.hit.z - target.y) * k;
+      u.uHover.value += (1 - u.uHover.value) * k;
+    }
+
+    for (const ping of pings.current.splice(0)) {
+      if (project(ping)) ripple(tools.hit.x, tools.hit.z);
+    }
+
+    // One ripple from behind the portrait on load, then a quiet heartbeat.
+    if (now - lastAuto.current > (lastAuto.current < 0 ? 4.5 : 7)) {
+      if (lastAuto.current < 0) ripple(0, -4);
+      else ripple((Math.random() - 0.5) * 26, -4 - Math.random() * 10);
+      lastAuto.current = now;
+    }
+  });
+
   return (
-    <div className="h-full w-full [&_canvas]:h-full [&_canvas]:w-full">
-      <Canvas
-        frameloop={reducedMotion ? "demand" : "always"}
-        dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 8.5], fov: 48 }}
-        gl={{ antialias: true, alpha: true }}
-      >
-        <ambientLight intensity={1.2} />
-        <directionalLight position={[4, 6, 6]} intensity={1.4} color="#ffffff" />
-        <pointLight position={[-4, 2, 1]} intensity={1.1} color="#38bdf8" />
-        <pointLight position={[4, -2, 2]} intensity={0.9} color="#facc15" />
-        <Artwork />
-      </Canvas>
+    <instancedMesh
+      ref={meshRef}
+      args={[geometry, undefined, COLS * ROWS]}
+      frustumCulled={false}
+    >
+      <shaderMaterial
+        ref={materialRef}
+        uniforms={uniforms}
+        vertexShader={vertexShader}
+        fragmentShader={fragmentShader}
+      />
+    </instancedMesh>
+  );
+}
+
+function hasWebGL() {
+  try {
+    return Boolean(document.createElement("canvas").getContext("webgl2"));
+  } catch {
+    return false;
+  }
+}
+
+export default function HeroScene({ pings }: { pings: RefObject<Ping[]> }) {
+  const reducedMotion = useReducedMotion();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  const [supported] = useState(hasWebGL);
+
+  // No GPU work once the hero has scrolled away.
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const animate = visible && !reducedMotion;
+
+  return (
+    <div ref={wrapRef} className="hero-canvas">
+      {supported && (
+        <Canvas
+          frameloop={animate ? "always" : "demand"}
+          dpr={[1, 1.75]}
+          flat
+          camera={{ position: [0, 11, 15], fov: 42, near: 1, far: 60 }}
+          onCreated={({ camera }) => camera.lookAt(0, 0, -3)}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        >
+          <Field pings={pings} animate={animate} />
+        </Canvas>
+      )}
     </div>
   );
 }

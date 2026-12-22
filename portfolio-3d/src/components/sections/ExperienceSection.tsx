@@ -1,68 +1,74 @@
-"use client";
+import { Lang, PROFILE, UI_COPY } from "@/data/profile";
 
-import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
-import { Lang, PROFILE } from "@/data/profile";
+const month = (ym: string) => {
+  const [y, m] = ym.split("-").map(Number);
+  return y * 12 + (m - 1);
+};
+
+const START = Math.min(...PROFILE.experience.map((e) => month(e.start)));
+const END = Math.max(...PROFILE.experience.map((e) => month(e.end))) + 1;
+const pct = (m: number) => ((m - START) / (END - START)) * 100;
+
+// Every January inside the range.
+const YEARS = Array.from(
+  { length: Math.floor(END / 12) - Math.ceil(START / 12) + 1 },
+  (_, i) => Math.ceil(START / 12) + i,
+);
 
 export default function ExperienceSection({ lang }: { lang: Lang }) {
-  const title =
-    lang === "en" ? "Experience & Education" : "Kinh nghiệm & Học vấn";
-  const subtitle =
-    lang === "en"
-      ? "Cloud Engineering & Academic Foundation"
-      : "Kinh nghiệm Cloud & Nền tảng Học thuật";
-
   return (
-    <section className="bg-grid-paper relative border-y border-blue-100 py-16 text-slate-900 sm:py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-10">
-          <p className="flex items-center gap-2 text-xs font-extrabold tracking-widest text-blue-700 uppercase">
-            <Briefcase className="h-4 w-4" />
-            <span>{subtitle}</span>
-          </p>
-          <h2 className="mt-2 text-3xl font-black tracking-tight text-blue-700 sm:text-4xl">
-            {title}
-          </h2>
-          <div className="mt-3 h-0.5 w-24 bg-blue-700" />
-        </div>
+    <section id="experience" className="section bg-yellow">
+      <div className="wrap">
+        <h2 className="display h2 reveal">{UI_COPY[lang].experience.title}</h2>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {PROFILE.experience.map((exp, idx) => (
-            <motion.div
-              key={exp.company}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                type: "spring",
-                stiffness: 260,
-                damping: 24,
-                delay: idx * 0.1,
-              }}
-              className="rounded-3xl border-2 border-blue-100 bg-slate-50/70 p-6 shadow-sm transition hover:border-blue-600/40"
+        {/* The two entries drawn to scale; the dates are repeated as text below. */}
+        <div aria-hidden="true" className="relative mt-14 pb-9">
+          {YEARS.map((year) => (
+            <div
+              key={year}
+              className="absolute inset-y-0 border-l border-ink/25"
+              style={{ left: `${pct(year * 12)}%` }}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-lg font-extrabold text-slate-900">
-                  {exp.company}
-                </h3>
-                <span className="rounded-full bg-blue-100 px-3 py-0.5 text-xs font-bold text-blue-700">
-                  {exp.period}
-                </span>
-              </div>
-              <p className="mt-1 text-sm font-bold text-blue-600">
-                {exp.role[lang]}
-              </p>
-              <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                {exp.highlights[lang].map((item, i) => (
-                  <li key={i} className="flex gap-2">
-                    <span className="text-blue-600">✦</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+              <span className="absolute bottom-0 left-2 text-sm font-semibold tabular-nums">
+                {year}
+              </span>
+            </div>
+          ))}
+          {PROFILE.experience.map((exp, i) => (
+            <div key={exp.company} className="relative py-1.5">
+              <div
+                className={`grow h-9 rounded-lg sm:h-11 ${i === 0 ? "bg-cobalt" : "bg-ink"}`}
+                style={{
+                  marginLeft: `${pct(month(exp.start))}%`,
+                  width: `${pct(month(exp.end) + 1) - pct(month(exp.start))}%`,
+                }}
+              />
+            </div>
           ))}
         </div>
+
+        <ol className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          {PROFILE.experience.map((exp, i) => (
+            <li key={exp.company} className="reveal">
+              <p className="flex items-center gap-2.5 font-semibold tabular-nums">
+                <span
+                  aria-hidden="true"
+                  className={`size-3.5 rounded-[4px] ${i === 0 ? "bg-cobalt" : "bg-ink"}`}
+                />
+                {exp.period}
+              </p>
+              <h3 className="mt-3 text-[clamp(1.5rem,2.6vw,2.125rem)] leading-tight font-bold tracking-[-0.02em]">
+                {exp.company}
+              </h3>
+              <p className="mt-1 text-lg font-semibold">{exp.role[lang]}</p>
+              <ul className="mt-5 max-w-[58ch] space-y-2.5">
+                {exp.highlights[lang].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
