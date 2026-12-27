@@ -56,8 +56,8 @@ export default function CaseStudyDialog({
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       {project && (
-        <div className="p-4 sm:p-8">
-          <div className="flex items-start justify-between gap-4">
+        <div className="bg-inherit p-4 pt-0 sm:p-8">
+          <div className="flex items-start justify-between gap-4 bg-inherit max-sm:sticky max-sm:top-0 max-sm:z-10 max-sm:-mx-4 max-sm:px-4 max-sm:py-3">
             <div>
               <h2 id="case-title" className="display text-[clamp(1.5rem,3.6vw,2.5rem)]">
                 {project.title}
@@ -76,7 +76,7 @@ export default function CaseStudyDialog({
           </div>
 
           {images.length > 0 && (
-            <div className="mt-6">
+            <div className="mt-1 sm:mt-6">
               <div
                 ref={shotRef}
                 className="shot bg-contain bg-center bg-no-repeat"

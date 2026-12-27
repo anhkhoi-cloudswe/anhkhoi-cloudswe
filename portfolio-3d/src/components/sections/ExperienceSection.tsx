@@ -1,3 +1,7 @@
+"use client";
+
+import { useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/profile";
 
 const month = (ym: string) => {
@@ -15,6 +19,38 @@ const YEARS = Array.from(
   (_, i) => Math.ceil(START / 12) + i,
 );
 
+/** Always open from tablet up; a tap opens it on phones. */
+function Highlights({ items, lang }: { items: string[]; lang: Lang }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const t = UI_COPY[lang].experience;
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+        className="mt-1 flex min-h-11 items-center gap-1.5 font-semibold underline underline-offset-4 md:hidden"
+      >
+        {open ? t.less : t.more}
+        <ChevronDown
+          aria-hidden="true"
+          className={`size-4 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      <ul
+        id={id}
+        className={`mt-5 max-w-[58ch] space-y-2.5 max-md:mt-2 ${open ? "" : "max-md:hidden"}`}
+      >
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 export default function ExperienceSection({ lang }: { lang: Lang }) {
   return (
     <section id="experience" className="section bg-yellow">
@@ -22,7 +58,7 @@ export default function ExperienceSection({ lang }: { lang: Lang }) {
         <h2 className="display h2 reveal">{UI_COPY[lang].experience.title}</h2>
 
         {/* The two entries drawn to scale; the dates are repeated as text below. */}
-        <div aria-hidden="true" className="relative mt-14 pb-9">
+        <div aria-hidden="true" className="relative mt-8 pb-9 md:mt-14">
           {YEARS.map((year) => (
             <div
               key={year}
@@ -47,7 +83,7 @@ export default function ExperienceSection({ lang }: { lang: Lang }) {
           ))}
         </div>
 
-        <ol className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <ol className="mt-7 grid gap-6 md:mt-12 md:gap-12 lg:grid-cols-2 lg:gap-16">
           {PROFILE.experience.map((exp, i) => (
             <li key={exp.company} className="reveal">
               <p className="flex items-center gap-2.5 font-semibold tabular-nums">
@@ -61,11 +97,7 @@ export default function ExperienceSection({ lang }: { lang: Lang }) {
                 {exp.company}
               </h3>
               <p className="mt-1 text-lg font-semibold">{exp.role[lang]}</p>
-              <ul className="mt-5 max-w-[58ch] space-y-2.5">
-                {exp.highlights[lang].map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <Highlights items={exp.highlights[lang]} lang={lang} />
             </li>
           ))}
         </ol>

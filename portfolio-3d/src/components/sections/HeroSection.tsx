@@ -69,7 +69,10 @@ export default function HeroSection({ lang }: { lang: Lang }) {
 
         <div className="hero-intro">
           <p className="text-xl font-bold sm:text-2xl">{PROFILE.roles[lang][0]}</p>
-          <p className="hero-lead mt-2 max-w-[34ch] leading-normal text-white/90">{t.lead}</p>
+          <p className="mt-1 font-medium md:hidden">
+            <span className="text-yellow">{t.status}</span>, {t.facts[0]}
+          </p>
+          <p className="max-md:hidden hero-lead mt-2 max-w-[34ch] leading-normal text-white/90">{t.lead}</p>
           <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
             <a href="#projects" className="btn btn-yellow">
               {t.ctaProjects}

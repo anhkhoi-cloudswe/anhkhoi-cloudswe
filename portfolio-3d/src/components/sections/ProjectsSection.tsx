@@ -43,19 +43,21 @@ function ProjectPanel({
         style={{ backgroundColor: project.panel.bg, scale }}
       >
         <div className="flex flex-col px-1 pb-2 max-lg:order-last lg:p-0">
-          <p className="font-semibold">{t[project.category]}</p>
-          <h3 className="display mt-3 text-[clamp(1.75rem,3.1vw,2.75rem)]">{project.title}</h3>
-          <p className="mt-3 text-lg leading-snug font-semibold">{project.subtitle[lang]}</p>
-          <p className="mt-1">{project.role[lang]}</p>
-          <p className="mt-5 max-w-[46ch]">{project.highlights[lang][0]}</p>
-          <p className="mt-5 text-[0.9375rem] lg:mt-auto lg:pt-8">{project.stack.join(", ")}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          {/* Phones show the name and actions only; the case study carries the rest. */}
+          <p className="font-semibold max-md:hidden">{t[project.category]}</p>
+          <h3 className="display panel-title">{project.title}</h3>
+          <p className="mt-3 text-lg leading-snug font-semibold max-md:hidden">{project.subtitle[lang]}</p>
+          <p className="mt-1 max-md:hidden">{project.role[lang]}</p>
+          <p className="mt-5 max-w-[46ch] max-md:hidden">{project.highlights[lang][0]}</p>
+          <p className="mt-5 text-[0.9375rem] max-md:hidden lg:mt-auto lg:pt-8">{project.stack.join(", ")}</p>
+          <div className="mt-6 flex flex-wrap gap-3 max-md:mt-3 max-md:gap-2 max-md:*:flex-1">
             <button
               type="button"
               onClick={() => onOpen(project, shotRef.current)}
               className="btn bg-white text-ink hover:bg-ink hover:text-white"
             >
-              {t.caseStudy}
+              <span className="max-md:hidden">{t.caseStudy}</span>
+              <span className="md:hidden">{t.caseShort}</span>
             </button>
             {project.liveUrl && (
               <a
@@ -183,12 +185,12 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
   return (
     <section id="projects" className="section projects" style={{ backgroundColor: tint }}>
       <div className="wrap">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 md:gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="reveal">
             <h2 className="display h2">{t.title}</h2>
-            <p className="mt-4 text-lg text-body">{t.subtitle}</p>
+            <p className="mt-4 text-lg text-body max-md:hidden">{t.subtitle}</p>
           </div>
-          <div role="group" aria-label={t.filter} className="flex flex-wrap gap-1">
+          <div role="group" aria-label={t.filter} className="flex gap-1 max-md:-mx-5 max-md:overflow-x-auto max-md:px-5 max-md:[scrollbar-width:none] md:flex-wrap">
             {FILTERS.map((key) => (
               <button
                 key={key}
@@ -198,7 +200,7 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
                   setFilter(key);
                   setCurrent(0);
                 }}
-                className="min-h-11 rounded-xl px-4 font-semibold text-body transition-colors hover:text-ink aria-pressed:bg-ink aria-pressed:text-white"
+                className="min-h-11 shrink-0 rounded-xl px-4 font-semibold max-md:px-3 max-md:text-[0.9375rem] text-body transition-colors hover:text-ink aria-pressed:bg-ink aria-pressed:text-white"
               >
                 {t[key]}
               </button>

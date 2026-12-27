@@ -369,7 +369,7 @@ export const UI_COPY = {
       ticker: ["Software Engineer", "AWS Cloud", "Backend", "Full-Stack", "AI Tools", "Game Dev"],
     },
     about: { title: "About me", stackTitle: "The stack, layer by layer" },
-    experience: { title: "Experience & education" },
+    experience: { title: "Experience & education", more: "Details", less: "Hide details" },
     projects: {
       title: "Featured projects",
       subtitle: "Selected works across Cloud, Full-Stack, AI & Game Dev",
@@ -380,6 +380,7 @@ export const UI_COPY = {
       game: "Game Dev",
       liveDemo: "Live demo",
       caseStudy: "Read case study",
+      caseShort: "Case study",
       highlights: "Key highlights",
       stack: "Tech stack",
       close: "Close case study",
@@ -420,7 +421,7 @@ export const UI_COPY = {
       ticker: ["Kỹ sư Phần mềm", "AWS Cloud", "Backend", "Full-Stack", "Công cụ AI", "Game Dev"],
     },
     about: { title: "Về bản thân", stackTitle: "Tech stack theo từng tầng" },
-    experience: { title: "Kinh nghiệm & học vấn" },
+    experience: { title: "Kinh nghiệm & học vấn", more: "Chi tiết", less: "Thu gọn" },
     projects: {
       title: "Dự án nổi bật",
       subtitle: "Các sản phẩm tiêu biểu về Cloud, Full-Stack, AI & Game",
@@ -431,6 +432,7 @@ export const UI_COPY = {
       game: "Game Dev",
       liveDemo: "Xem demo",
       caseStudy: "Xem câu chuyện dự án",
+      caseShort: "Chi tiết",
       highlights: "Điểm nhấn",
       stack: "Công nghệ sử dụng",
       close: "Đóng",

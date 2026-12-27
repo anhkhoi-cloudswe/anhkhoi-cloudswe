@@ -70,6 +70,11 @@
   .section {
     padding-block: clamp(5rem, 11vw, 9rem);
   }
+  @media (max-width: 767px) {
+    .section {
+      padding-block: 5.5rem 3rem;
+    }
+  }
   /* Sections bring their own room for the nav, so jumps land flush on their top edge. */
   section[id],
   footer[id] {
@@ -547,6 +552,10 @@
       min-height: 33rem;
     }
   }
+  .panel-title {
+    margin-top: 0.75rem;
+    font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  }
   .panel-list {
     position: relative;
     display: flex;
@@ -574,6 +583,38 @@
       height: 14svh;
     }
   }
+  /* Phones: compact cards of equal height, piled the same way. */
+  @media (max-width: 767px) {
+    .panel {
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 1.375rem;
+    }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      min-height: 2.1em;
+      margin-top: 0;
+      font-size: clamp(1.0625rem, 5.6vw, 1.75rem);
+    }
+    .panel-list {
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+  }
+  @media (max-width: 767px) and (min-height: 560px) {
+    .panel-slot {
+      position: sticky;
+      top: 5.25rem;
+    }
+    .panel {
+      translate: 0 calc(var(--i) * 0.5rem);
+    }
+    .panel-list::after {
+      content: "";
+      height: 10svh;
+    }
+  }
 
   /* ---------- Case study ---------- */
   .case {
@@ -587,6 +628,15 @@
     color: var(--color-ink);
     overscroll-behavior: contain;
     scrollbar-width: thin;
+  }
+  /* Phones: a sheet from the bottom edge, within thumb reach. */
+  @media (max-width: 639px) {
+    .case {
+      width: 100%;
+      max-height: 92dvh;
+      margin: auto 0 0;
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
   }
   .case::backdrop {
     background: rgb(10 13 24 / 0.8);
