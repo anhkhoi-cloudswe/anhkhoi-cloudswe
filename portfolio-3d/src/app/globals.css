@@ -556,6 +556,17 @@
     margin-top: 0.75rem;
     font-size: clamp(1.75rem, 3.1vw, 2.75rem);
   }
+  /* Narrow desktops: give the text half the card so it stays inside the fixed height. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .panel {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2rem;
+      padding: 2rem;
+    }
+    .panel-title {
+      font-size: 2rem;
+    }
+  }
   .panel-list {
     position: relative;
     display: flex;
