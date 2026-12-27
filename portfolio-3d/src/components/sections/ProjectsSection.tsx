@@ -46,10 +46,10 @@ function ProjectPanel({
           {/* Phones show the name and actions only; the case study carries the rest. */}
           <p className="font-semibold max-md:hidden">{t[project.category]}</p>
           <h3 className="display panel-title">{project.title}</h3>
-          <p className="mt-3 text-lg leading-snug font-semibold max-md:hidden">{project.subtitle[lang]}</p>
+          <p className="mt-7 text-lg leading-snug font-semibold max-md:hidden">{project.subtitle[lang]}</p>
           <p className="mt-1 max-md:hidden">{project.role[lang]}</p>
           <p className="mt-5 max-w-[46ch] max-md:hidden">{project.highlights[lang][0]}</p>
-          <p className="mt-5 text-[0.9375rem] max-md:hidden lg:mt-auto lg:pt-8">{project.stack.join(", ")}</p>
+          <p className="mt-5 text-[0.9375rem] max-md:hidden lg:mt-auto lg:pt-4">{project.stack.join(", ")}</p>
           <div className="mt-6 flex flex-wrap gap-3 max-md:mt-3 max-md:gap-2 max-md:*:flex-1">
             <button
               type="button"

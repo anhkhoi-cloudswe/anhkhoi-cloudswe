@@ -74,7 +74,7 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
   return (
     <header
       ref={headerRef}
-      className="fixed inset-x-3 top-3 z-50 mx-auto max-w-3xl rounded-2xl bg-ink text-white sm:inset-x-6 sm:top-4"
+      className="fixed inset-x-3 top-3 z-50 mx-auto max-w-3xl rounded-2xl border border-white/15 bg-ink/70 text-white backdrop-blur-xl backdrop-saturate-150 sm:inset-x-6 sm:top-4"
     >
       <nav className="flex h-14 items-center justify-between gap-1 pr-1.5 pl-3.5 sm:gap-3 sm:pl-5">
         <a href="#hero" className="flex min-h-11 items-center text-[0.9375rem] font-bold whitespace-nowrap sm:text-base">
